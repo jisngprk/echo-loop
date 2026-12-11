@@ -1,0 +1,60 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "test": "Key shield: BFS path to key exists",
+      "ok": true,
+      "detail": "keys=3"
+    },
+    {
+      "test": "Key shield: pickup gives +100 score",
+      "ok": true,
+      "detail": "score=100"
+    },
+    {
+      "test": "Key shield: reachable spike found for test",
+      "ok": true,
+      "detail": "[3,5]"
+    },
+    {
+      "test": "Key shield: stepping on spike with key survives (no death, no echo)",
+      "ok": true,
+      "detail": "before={\"level\":\"6\",\"cores\":\"0/2\",\"moves\":\"7/22\",\"echoes\":\"0\",\"score\":\"100\",\"panel\":\"none\",\"card\":\"ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 12∞ ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 · Stars: 0/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1\"} after={\"level\":\"6\",\"cores\":\"0/2\",\"moves\":\"8/22\",\"echoes\":\"0\",\"score\":\"100\",\"panel\":\"none\",\"card\":\"ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 12∞ ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 · Stars: 0/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "test": "Dying lock: input during death anim ignored (moves stay 4)",
+      "ok": true,
+      "detail": "{\"level\":\"3\",\"cores\":\"0/2\",\"moves\":\"4/16\",\"echoes\":\"1\",\"score\":\"0\",\"panel\":\"none\",\"card\":\"ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 12∞ ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 · Stars: 0/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "test": "Endless sector 1 solvable (predicted map)",
+      "ok": true,
+      "detail": "solution=12 keys"
+    },
+    {
+      "test": "Endless sector 1 cleared in browser",
+      "ok": true,
+      "detail": "✓ LEVEL CLEARSector 1 cleared.Moves 12 (par 20) · Attempt 1 · +2100 pt"
+    },
+    {
+      "test": "Endless sector 2 solvable (predicted map)",
+      "ok": true,
+      "detail": "solution=18 keys"
+    },
+    {
+      "test": "Endless sector 2 cleared in browser",
+      "ok": true,
+      "detail": "✓ LEVEL CLEARSector 2 cleared.Moves 18 (par 20) · Attempt 1 · +1950 pt"
+    },
+    {
+      "test": "Endless sector 3 solvable (predicted map)",
+      "ok": true,
+      "detail": "solution=17 keys"
+    },
+    {
+      "test": "Endless sector 3 cleared in browser",
+      "ok": true,
+      "detail": "✓ LEVEL CLEARSector 3 cleared.Moves 17 (par 20) · Attempt 1 · +1975 pt"
+    }
+  ]
+}

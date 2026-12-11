@@ -43,16 +43,16 @@ The agent prepares the deploy; Park approves twice when prompted:
 
 ## Description to paste (English, ~600 characters)
 
-> ECHO LOOP — outwit your own past. A puzzle-strategy game where every death becomes your
-> enemy: your exact route returns as an Echo ghost that replays it and hunts you. Collect all
-> cores and reach the exit. 12 levels · 36 stars · endless sectors: BFS-verified, regenerate
-> up to 40 times, then open-room fallback. Undo rewinds ghosts; keys absorb one spike hit;
-> paired gates teleport you; FREEZE stops Echoes for two moves. One file, no login, no server — it plays in
-> your browser.
+> When you die, your path becomes the enemy. In ECHO LOOP, your exact route returns
+> as a ghost after three grace moves; touching it kills you. Collect every core and
+> reach the exit while dodging up to two of your own replays. Undo rewinds ghosts;
+> FREEZE stops them for two moves. Numbered gates teleport you and your replay.
+> 12 levels, 36 stars. Endless sectors are BFS-verified: regenerate up to 40 times,
+> then open-room fallback.
 
 ## Push (repo) — status: READY, NOT PUSHED
 
-- Local repo: `~/workspace/hackathons/opengame/` — `git init` done, one commit,
+- Local repo: `~/workspace/hackathons/opengame/` — `git init` done, local commits,
   remote `origin` = https://github.com/jisngprk/echo-loop (verified with `git remote -v`).
 - **Not pushed yet — Park has not provided push auth.** To push, ONE of:
   - **Option A (simplest):** Park creates the empty repo `echo-loop` on github.com/jisngprk,

@@ -212,7 +212,7 @@ function genLevelSafe(w,h){ // EVALUATION LOOP fix (v2.1): validate with BFS, re
   return g.map(r=>r.join(''));
 }
 function tile(x,y){return (x<0||y<0||x>=cols||y>=rows)?'#':grid[y][x];}
-function updateHUD(){document.getElementById('hKey').textContent=keys;document.getElementById('hLevel').textContent=endless?('∞ '+(levelIdx+1)):(levelIdx+1);document.getElementById('hCore').textContent=coresGot+'/'+cores.length;document.getElementById('hMove').textContent=moves+'/'+(endless?20:LEVELS[levelIdx].par);document.getElementById('hLoop').textContent=attempt;document.getElementById('hEcho').textContent=echoes.length;document.getElementById('hFreeze').textContent=freezeCharges+(freezeTurns>0?' ❄'+freezeTurns:'');document.getElementById('hScore').textContent=totalScore+score;}
+function updateHUD(){document.getElementById('hKey').textContent=keys;document.getElementById('hLevel').textContent=endless?('∞ '+(levelIdx+1)):(levelIdx+1);document.getElementById('hCore').textContent=coresGot+'/'+cores.length;document.getElementById('hMove').textContent=moves+'/'+(endless?20:LEVELS[levelIdx].par);document.getElementById('hLoop').textContent=attempt;document.getElementById('hEcho').textContent=echoes.length;document.getElementById('hFreeze').textContent=freezeCharges+(freezeTurns>0?' ('+freezeTurns+' moves)':'');document.getElementById('hScore').textContent=totalScore+score;}
 function toast(t){toastEl.textContent=t;toastEl.hidden=false;clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.hidden=true,2600);}
 function snapshot(){return JSON.stringify({player,coresGot,keys,moves,path: path.slice(),echoes:echoes.map(e=>({...e,path:e.path.slice()})),cores:cores.map(c=>({...c})),freezeCharges,freezeTurns});}
 function restore(s){const o=JSON.parse(s);player=o.player;coresGot=o.coresGot;keys=o.keys;moves=o.moves;path=o.path;echoes=o.echoes;cores=o.cores;freezeCharges=o.freezeCharges!==undefined?o.freezeCharges:2;freezeTurns=o.freezeTurns||0;}
@@ -229,7 +229,7 @@ function doFreeze(){ // LOOP 2 mechanic: freeze all echoes for 2 moves. 2 charge
   history.push(snapshot()); if(history.length>200)history.shift();
   path.push({x:player.x,y:player.y});moves++;freezeCharges--;freezeTurns=2;
   echoes.forEach(e=>burst(e.x,e.y,'#aee9ff',8));
-  sfx.freeze();toast('❄ FREEZE — echoes frozen for 2 moves ('+freezeCharges+' charges left)');updateHUD();
+  sfx.freeze();toast('FREEZE — echoes frozen for 2 moves ('+freezeCharges+' charges left)');updateHUD();
 }
 function tryMove(dx,dy){
   if(screen!=='play'||dying)return;
@@ -242,7 +242,7 @@ function tryMove(dx,dy){
   let warped=false;
   if(isWarpChar(t)){const d=warpDest(nx,ny);if(d){nx=d.x;ny=d.y;t=tile(nx,ny);warped=true;}}
   path.push({x:nx,y:ny});player={x:nx,y:ny};moves++;sfx.move();
-  if(warped){sfx.warp();burst(nx,ny,'#b388ff',10);if(!warpedShown){warpedShown=true;toast('⤳ WARP! Paired gates teleport you — step on a gate to jump to its twin');}}
+  if(warped){sfx.warp();burst(nx,ny,'#b388ff',10);if(!warpedShown){warpedShown=true;toast('WARP — step on a numbered gate to jump to its twin');}}
   if(t==='k'){keys++;score+=100;grid[ny][nx]='.';sfx.key();toast('KEY +100 — it will absorb one spike hit');burst(nx,ny,'#ffd166');}
   const core=cores.find(c=>!c.got&&c.x===nx&&c.y===ny);
   if(core){core.got=true;coresGot++;sfx.core();burst(nx,ny,'#7df9ff');}
@@ -255,7 +255,7 @@ function tryMove(dx,dy){
   // LOOP 2 fix: an echo is dormant (harmless) during its 3-move fade-in — it spawns
   // on the player's start tile, so stepping back onto spawn must not kill instantly.
   const caught=echoes.find(e=>moves>e.born+3&&e.x===player.x&&e.y===player.y);
-  if(caught){sfx.echo();return die('Caught by your own Echo. It learned your route.');}
+  if(caught){sfx.echo();return die('Caught by your own replay.');}
   if(player.x===exit.x&&player.y===exit.y){
     if(coresGot<cores.length){toast('Exit locked — collect all cores first ('+coresGot+'/'+cores.length+')');}
     else return winLevel();
@@ -267,7 +267,7 @@ function die(reason){
   // your route becomes a new Echo (max 2; oldest replaced) — any non-empty route leaves a ghost
   if(path.length>0){echoes.push({path:path.slice(),i:0,x:start.x,y:start.y,born:moves});if(echoes.length>2)echoes.shift();sfx.echo();}
   score=Math.max(0,score-50);
-  setTimeout(()=>{dying=false;if(screen!=='play')return;player={...start};cores.forEach(c=>c.got=false);coresGot=0;keys=0;path=[];history=[];attempt++;freezeCharges=2;freezeTurns=0;toast(reason+' — LOOP '+attempt+' · '+echoes.length+' echo'+(echoes.length===1?'':'es')+' hunting you');updateHUD();},650);
+  setTimeout(()=>{dying=false;if(screen!=='play')return;player={...start};cores.forEach(c=>c.got=false);coresGot=0;keys=0;path=[];history=[];attempt++;freezeCharges=2;freezeTurns=0;toast(reason+' Your path replays after 3 safe moves. Loop '+attempt);updateHUD();},650);
 }
 function winLevel(){
   sfx.win();
@@ -295,10 +295,10 @@ function showCard(title,html,btns){
 function showMenu(){
   screen='menu';panel.style.display='flex';score=0;stopAuto();updateHUD();
   let lv='';for(let i=0;i<LEVELS.length;i++){const lk=i>=unlocked;lv+='<button class="'+(lk?'locked':'')+'" data-i="'+i+'">'+(i+1)+(stars[i]?' ★'.repeat(stars[i]):'')+(lk?' ✕':'')+'</button>';}
-  card.innerHTML='<h1>ECHO<span>LOOP</span></h1><p><b>Every death leaves a ghost.</b> Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.</p><p class="keys">A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. Warp gates (⤳) teleport you between paired gates — some cores and exits are only reachable through them. No account, no download, no server — it runs entirely in your browser.</p><div class="row"><button class="primary" id="bPlay">▶ PLAY — LEVEL '+(Math.min(unlocked,LEVELS.length))+'</button><button id="bEnd">∞ ENDLESS MODE</button><button id="bHow">? HOW TO PLAY</button></div><div id="levels">'+lv+'</div><p class="keys">Best score: <b style="color:#ffd166">'+totalScore+'</b> · Stars: <b style="color:#ffd166">'+totalStars()+'/36</b> · Levels unlocked: '+unlocked+'/12 · Built for OpenGame Game Jam #1</p>';
+  card.innerHTML='<h1>ECHO<span>LOOP</span></h1><p>When you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.</p><p class="keys">12 levels · 36 stars · Up to 2 Echoes replaying your steps.<br>Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.</p><div class="row"><button class="primary" id="bPlay">▶ PLAY — LEVEL '+(Math.min(unlocked,LEVELS.length))+'</button><button id="bEnd">∞ ENDLESS MODE</button><button id="bHow">? HOW TO PLAY</button></div><div id="levels">'+lv+'</div><p class="keys">Best score: <b style="color:#ffd166">'+totalScore+'</b> · Stars: <b style="color:#ffd166">'+totalStars()+'/36</b> · Levels unlocked: '+unlocked+'/12 · Built for OpenGame Game Jam #1</p>';
   document.getElementById('bPlay').onclick=()=>loadLevel(Math.min(unlocked-1,LEVELS.length-1));
   document.getElementById('bEnd').onclick=()=>loadLevel(0,true);
-  document.getElementById('bHow').onclick=()=>showCard('? HOW TO PLAY','<p>◆ <b>Goal:</b> collect all ◆ cores, then reach the ▲ exit.</p><p>ECHO <b>Echoes:</b> die (spikes ▲ or an Echo touch) and your whole route becomes a ghost that replays it. It fades in for 3 moves — harmless while faded, so stepping back onto your start is safe — then it hunts you. Two echoes max.</p><p>⤳ <b>Warp gates:</b> step on a numbered gate to teleport instantly to its twin — same move, same cost. Gates are two-way: step on the twin to jump back. Matching numbers and colors belong together. Some cores and exits are only reachable through a gate, and your Echoes teleport exactly like you do.</p><p>❄ <b>Freeze (F):</b> freeze all echoes for 2 moves. 2 charges per attempt — refills when you die or restart. Costs 1 move, and U undoes a freeze (charge refunded).</p><p>KEY <b>Keys</b> absorb one spike hit each (+100 pts) — grab them before risky crossings. <b>U</b> undoes a move (echoes step back too). <b>R</b> restarts the loop — and creates an Echo from your route so far.</p><p>CLICK <b>Click any tile</b> to auto-walk there — pathfinding steers around spikes. <b>P</b> pauses the game.</p><p>★ At or under par = 3 stars. First-try clears pay +300.</p>',[{t:'← Back',fn:showMenu}]);
+  document.getElementById('bHow').onclick=()=>showCard('? HOW TO PLAY','<p>When you die, your path becomes the enemy. An Echo replays your exact steps after 3 harmless moves. Touching it kills you. Up to 2 Echoes remain.</p><p>L1 has no spikes or starting Echoes. Try this: move right twice, press R, then move right and wait 3 times with Space. Your replay catches you. Next loop, take a different route.</p><p>Collect every core, then reach the exit. Move with arrows / WASD or click a tile; click paths avoid spikes. Space waits and advances Echoes.</p><p>R restarts and turns your route into an Echo. U undoes a move and rewinds Echoes. F freezes Echoes for 2 moves: 2 charges per attempt, costs 1 move; U refunds it.</p><p>Keys give +100 points and absorb one spike hit each. Numbered gates teleport you to their matching twin; Echoes replay those jumps too.</p><p>P pauses. At or under par = 3 stars. First-try clears pay +300.</p>',[{t:'← Back',fn:showMenu}]);
   card.querySelectorAll('#levels button:not(.locked)').forEach(b=>b.onclick=()=>loadLevel(+b.dataset.i));
 }
 document.addEventListener('keydown',e=>{

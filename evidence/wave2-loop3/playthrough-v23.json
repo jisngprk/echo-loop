@@ -1,0 +1,128 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "test": "Spike death L3 -> Echo spawned, respawn at start, cores reset",
+      "ok": true,
+      "detail": "{\"level\":\"3\",\"score\":\"0\",\"cores\":\"0/2\",\"moves\":\"4/16\",\"echoes\":\"1\",\"panel\":\"none\",\"card\":\"ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 12∞ ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 · Stars: 0/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "test": "Level 1 First Signal cleared in browser",
+      "ok": true,
+      "moves": 8,
+      "par": 12,
+      "stars": "★★★",
+      "score": 1800,
+      "detail": "moves 8 (optimal 8) par 12 stars ★★★ | ✓ LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) · Attempt 1 · +1800 pts · ★★★Total score: 1800 · Stars: 3/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 2 Two Doors cleared in browser",
+      "ok": true,
+      "moves": 15,
+      "par": 19,
+      "stars": "★★★",
+      "score": 3600,
+      "detail": "moves 15 (optimal 15) par 19 stars ★★★ | ✓ LEVEL CLEARTwo Doors cleared.Moves 15 (par 19) · Attempt 1 · +1800 pts · ★★★Total score: 3600 · Stars: 6/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 3 Spike Alley cleared in browser",
+      "ok": true,
+      "moves": 11,
+      "par": 16,
+      "stars": "★★★",
+      "score": 5425,
+      "detail": "moves 11 (optimal 11) par 16 stars ★★★ | ✓ LEVEL CLEARSpike Alley cleared.Moves 11 (par 16) · Attempt 1 · +1825 pts · ★★★Total score: 5425 · Stars: 9/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 4 The Key cleared in browser",
+      "ok": true,
+      "moves": 19,
+      "par": 24,
+      "stars": "★★★",
+      "score": 7350,
+      "detail": "moves 19 (optimal 19) par 24 stars ★★★ | ✓ LEVEL CLEARThe Key cleared.Moves 19 (par 24) · Attempt 1 · +1825 pts · ★★★Total score: 7350 · Stars: 12/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 5 Crossroads cleared in browser",
+      "ok": true,
+      "moves": 23,
+      "par": 28,
+      "stars": "★★★",
+      "score": 9375,
+      "detail": "moves 23 (optimal 23) par 28 stars ★★★ | ✓ LEVEL CLEARCrossroads cleared.Moves 23 (par 28) · Attempt 1 · +2025 pts · ★★★Total score: 9375 · Stars: 15/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 6 Locked Garden cleared in browser",
+      "ok": true,
+      "moves": 17,
+      "par": 22,
+      "stars": "★★★",
+      "score": 11300,
+      "detail": "moves 17 (optimal 17) par 22 stars ★★★ | ✓ LEVEL CLEARLocked Garden cleared.Moves 17 (par 22) · Attempt 1 · +1825 pts · ★★★Total score: 11300 · Stars: 18/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 7 Echo Chamber cleared in browser",
+      "ok": true,
+      "moves": 17,
+      "par": 22,
+      "stars": "★★★",
+      "score": 13325,
+      "detail": "moves 17 (optimal 17) par 22 stars ★★★ | ✓ LEVEL CLEAREcho Chamber cleared.Moves 17 (par 22) · Attempt 1 · +2025 pts · ★★★Total score: 13325 · Stars: 21/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 8 Spike Maze cleared in browser",
+      "ok": true,
+      "moves": 18,
+      "par": 23,
+      "stars": "★★★",
+      "score": 15350,
+      "detail": "moves 18 (optimal 18) par 23 stars ★★★ | ✓ LEVEL CLEARSpike Maze cleared.Moves 18 (par 23) · Attempt 1 · +2025 pts · ★★★Total score: 15350 · Stars: 24/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 9 Two Keys cleared in browser",
+      "ok": true,
+      "moves": 22,
+      "par": 27,
+      "stars": "★★★",
+      "score": 17275,
+      "detail": "moves 22 (optimal 22) par 27 stars ★★★ | ✓ LEVEL CLEARTwo Keys cleared.Moves 22 (par 27) · Attempt 1 · +1825 pts · ★★★Total score: 17275 · Stars: 27/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 10 The Gauntlet cleared in browser",
+      "ok": true,
+      "moves": 31,
+      "par": 36,
+      "stars": "★★★",
+      "score": 19300,
+      "detail": "moves 31 (optimal 31) par 36 stars ★★★ | ✓ LEVEL CLEARThe Gauntlet cleared.Moves 31 (par 36) · Attempt 1 · +2025 pts · ★★★Total score: 19300 · Stars: 30/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 11 Mirror City cleared in browser",
+      "ok": true,
+      "moves": 17,
+      "par": 22,
+      "stars": "★★★",
+      "score": 21325,
+      "detail": "moves 17 (optimal 17) par 22 stars ★★★ | ✓ LEVEL CLEARMirror City cleared.Moves 17 (par 22) · Attempt 1 · +2025 pts · ★★★Total score: 21325 · Stars: 33/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "test": "Level 12 Last Broadcast cleared in browser",
+      "ok": true,
+      "moves": 21,
+      "par": 26,
+      "stars": "★★★",
+      "score": 23550,
+      "detail": "moves 21 (optimal 21) par 26 stars ★★★ | ★ ALL SIGNALS RESTOREDLast Broadcast cleared.Moves 21 (par 26) · Attempt 1 · +2225 pts · ★★★Total score: 23550 · Stars: 36/36 · Your echoes are gone — for now.↺ Play againLevel select↻ Replay"
+    },
+    {
+      "test": "All 12 levels cleared, 36 stars and 23550 points recorded",
+      "ok": true,
+      "detail": " ★ ★4 ★ ★ ★5 ★ ★ ★6 ★ ★ ★7 ★ ★ ★8 ★ ★ ★9 ★ ★ ★10 ★ ★ ★11 ★ ★ ★12 ★ ★ ★Best score: 23550 · Stars: 36/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1"
+    },
+    {
+      "test": "No JS/page errors during playthrough",
+      "ok": true,
+      "detail": "none"
+    }
+  ]
+}

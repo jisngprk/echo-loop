@@ -1,0 +1,12 @@
+{
+  "clicheMatches": {
+    "README.md": [],
+    "SUBMIT.md": [],
+    "DEMO-SCRIPT.md": [],
+    "game/index.html": []
+  },
+  "planSha256": "c3b055f2286a88fd955d67f31b76101d870f12b997c6e918cae5fc89613c5fdb",
+  "mechanicOpening": "When you die, your path becomes the enemy.",
+  "audioReadAloud": "No speech/audio tool available; sentence-by-sentence spoken-cadence text review only.",
+  "media": "All new PNGs captured from running Chromium; no generated key art or video. Existing demo is a script, no completed video."
+}

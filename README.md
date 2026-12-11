@@ -1,12 +1,12 @@
 # ECHO LOOP — outwit your own past
 
-A puzzle-strategy browser game built for **OpenGame Game Jam #1** (theme-free, deadline 2026-12-19).
-Every time you die, your exact route becomes a ghost — an **Echo** — that replays it and hunts you
-in the next loop. Collect every core, reach the exit, and outwit your own past self.
+When you die, your path becomes the enemy. Your exact route returns as an Echo,
+replaying your steps after three grace moves. Collect every core and reach the exit
+while avoiding the route you left behind. Built for OpenGame Game Jam #1.
 
 - **Play it:** open `game/index.html` in any desktop browser. No install, no login, no server.
   Or serve it locally: `cd game && python3 -m http.server` → http://localhost:8000
-- **Single file, 35 KB, zero dependencies, zero network calls.** Works fully offline; first frame
+- **Single HTML file, zero dependencies, zero network calls.** Works fully offline; first frame
   renders with no server at all.
 - **Genre:** Puzzle & casual. **Players:** 1, desktop mouse + keyboard.
 
@@ -25,20 +25,24 @@ in the next loop. Collect every core, reach the exit, and outwit your own past s
 
 ### The Echo rule (the whole game)
 
+L1 has no spikes or starting Echoes. To try the rule there, move right twice, press
+`R`, then move right and wait three times with `Space`: your replay catches you.
+On the next attempt, take a different route.
+
 - Die (spikes, or an Echo touching you) and **your whole route becomes an Echo** that replays it,
   starting 3 moves behind you. Maximum 2 Echoes — the oldest is replaced.
 - A new Echo fades in for 3 moves and is harmless while faded (it spawns on your start tile,
-  so walking back onto your start is safe). Once solid, it hunts you.
-- ❄ **Freeze (`F`)** stops every Echo for 2 moves — your escape tool when a ghost is closing in.
+  so walking back onto your start is safe). Once solid, touching it kills you.
+- **Freeze (`F`)** stops every Echo for 2 moves — your escape tool when a ghost is closing in.
   2 charges per attempt; spending one costs a move, and `U` refunds it.
-- ⤳ **Warp gates** come in numbered pairs (matching number and color). Stepping on one teleports
+- **Warp gates** come in numbered pairs (matching number and color). Stepping on one teleports
   you to its twin for the same move — and your Echoes teleport exactly like you do, because they
   replay your post-warp positions. Some cores and exits are only reachable through a gate
   (L9's exit chamber is sealed except through its gate); in L11/L12 gates are long shortcuts
   that change the optimal route. Generated endless sectors attempt to place a pair; the open-room fallback has none.
 - An Echo replays your route after a three-move grace period. Take a detour, wait a beat,
   grab a key first. Your past self is predictable — use that.
-- 🗝️ **Keys absorb one spike hit each** (+100 pts on pickup). A key is a one-time shield, not a collectible.
+- **Keys absorb one spike hit each** (+100 pts on pickup). Each collected key is a one-time shield.
 
 ### Scoring
 
@@ -78,6 +82,14 @@ in the next loop. Collect every core, reach the exit, and outwit your own past s
 - Works at 1024×640, 1366×768, 1920×1080 and ultrawide — canvas rescales to the window.
 
 ## Testing (evidence, not claims)
+
+Wave 2 Loop 3 (2026-12-11): the first-run simulation uses menu → HOW TO PLAY →
+L1 → R-created Echo → collision death → dodge both replays → L2. L1 has no initial
+hazard, so the help now explains how to try an Echo with R; no mechanics changed.
+README, submission copy and help lead with the path-becomes-enemy rule.
+See [Loop 3 evidence](evidence/wave2-loop3/README.md) for browser captures, copy audit
+and final regression results. Automated input confirms the rule works; human
+first-time comprehension and audio read-aloud were not measured.
 
 Wave 2 Loop 2 (2026-12-11): real Chromium keyboard play cleared all 12 levels in order
 and 12 consecutive endless sectors. L5 par is now **28** (was 30), L12 **26** (was 27);

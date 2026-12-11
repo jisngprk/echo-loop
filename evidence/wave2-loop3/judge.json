@@ -1,0 +1,338 @@
+{
+  "errors": [],
+  "durationMs": 22217,
+  "limitation": "L1 cannot kill a fresh player. Follow the HOW TO PLAY R demonstration to create an Echo before actual collision death.",
+  "steps": [
+    {
+      "name": "01-menu",
+      "elapsedMs": 1693,
+      "screen": "menu",
+      "level": 1,
+      "player": {
+        "x": 0,
+        "y": 0
+      },
+      "moves": 0,
+      "attempt": 1,
+      "echoes": [],
+      "path": [],
+      "toast": "",
+      "card": "ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 1∞ ENDLESS MODE? HOW TO PLAY12 ✕3 ✕4 ✕5 ✕6 ✕7 ✕8 ✕9 ✕10 ✕11 ✕12 ✕Best score: 0 · Stars: 0/36 · Levels unlocked: 1/12 · Built for OpenGame Game Jam #1"
+    },
+    {
+      "name": "02-help",
+      "elapsedMs": 3891,
+      "screen": "card",
+      "level": 1,
+      "player": {
+        "x": 0,
+        "y": 0
+      },
+      "moves": 0,
+      "attempt": 1,
+      "echoes": [],
+      "path": [],
+      "toast": "",
+      "card": "? HOW TO PLAYWhen you die, your path becomes the enemy. An Echo replays your exact steps after 3 harmless moves. Touching it kills you. Up to 2 Echoes remain.L1 has no spikes or starting Echoes. Try this: move right twice, press R, then move right and wait 3 times with Space. Your replay catches you. Next loop, take a different route.Collect every core, then reach the exit. Move with arrows / WASD or click a tile; click paths avoid spikes. Space waits and advances Echoes.R restarts and turns your route into an Echo. U undoes a move and rewinds Echoes. F freezes Echoes for 2 moves: 2 charges per attempt, costs 1 move; U refunds it.Keys give +100 points and absorb one spike hit each. Numbered gates teleport you to their matching twin; Echoes replay those jumps too.P pauses. At or under par = 3 stars. First-try clears pay +300.← Back"
+    },
+    {
+      "name": "03-l1",
+      "elapsedMs": 7011,
+      "screen": "play",
+      "level": 1,
+      "player": {
+        "x": 1,
+        "y": 1
+      },
+      "moves": 0,
+      "attempt": 1,
+      "echoes": [],
+      "path": [],
+      "toast": "First Signal · par 12",
+      "card": "ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 1∞ ENDLESS MODE? HOW TO PLAY12 ✕3 ✕4 ✕5 ✕6 ✕7 ✕8 ✕9 ✕10 ✕11 ✕12 ✕Best score: 0 · Stars: 0/36 · Levels unlocked: 1/12 · Built for OpenGame Game Jam #1"
+    },
+    {
+      "name": "04-route",
+      "elapsedMs": 8609,
+      "screen": "play",
+      "level": 1,
+      "player": {
+        "x": 3,
+        "y": 1
+      },
+      "moves": 2,
+      "attempt": 1,
+      "echoes": [],
+      "path": [
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "toast": "First Signal · par 12",
+      "card": "ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 1∞ ENDLESS MODE? HOW TO PLAY12 ✕3 ✕4 ✕5 ✕6 ✕7 ✕8 ✕9 ✕10 ✕11 ✕12 ✕Best score: 0 · Stars: 0/36 · Levels unlocked: 1/12 · Built for OpenGame Game Jam #1"
+    },
+    {
+      "name": "05-first-echo",
+      "elapsedMs": 10224,
+      "screen": "play",
+      "level": 1,
+      "player": {
+        "x": 1,
+        "y": 1
+      },
+      "moves": 2,
+      "attempt": 2,
+      "echoes": [
+        {
+          "path": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "i": 0,
+          "x": 1,
+          "y": 1,
+          "born": 2
+        }
+      ],
+      "path": [],
+      "toast": "Loop restarted — your route is now an Echo",
+      "card": "ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 1∞ ENDLESS MODE? HOW TO PLAY12 ✕3 ✕4 ✕5 ✕6 ✕7 ✕8 ✕9 ✕10 ✕11 ✕12 ✕Best score: 0 · Stars: 0/36 · Levels unlocked: 1/12 · Built for OpenGame Game Jam #1"
+    },
+    {
+      "name": "06-grace",
+      "elapsedMs": 12104,
+      "screen": "play",
+      "level": 1,
+      "player": {
+        "x": 2,
+        "y": 1
+      },
+      "moves": 5,
+      "attempt": 2,
+      "echoes": [
+        {
+          "path": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "i": 0,
+          "x": 1,
+          "y": 1,
+          "born": 2
+        }
+      ],
+      "path": [
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "toast": "Loop restarted — your route is now an Echo",
+      "card": "ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 1∞ ENDLESS MODE? HOW TO PLAY12 ✕3 ✕4 ✕5 ✕6 ✕7 ✕8 ✕9 ✕10 ✕11 ✕12 ✕Best score: 0 · Stars: 0/36 · Levels unlocked: 1/12 · Built for OpenGame Game Jam #1"
+    },
+    {
+      "name": "07-death",
+      "elapsedMs": 13983,
+      "screen": "play",
+      "level": 1,
+      "player": {
+        "x": 1,
+        "y": 1
+      },
+      "moves": 6,
+      "attempt": 3,
+      "echoes": [
+        {
+          "path": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "i": 1,
+          "x": 2,
+          "y": 1,
+          "born": 2
+        },
+        {
+          "path": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "i": 0,
+          "x": 1,
+          "y": 1,
+          "born": 6
+        }
+      ],
+      "path": [],
+      "toast": "Your Echo waited for you. Your path replays after 3 safe moves. Loop 3",
+      "card": "ECHOLOOPWhen you die, your path becomes the enemy. Your route returns as an Echo after 3 safe moves. Touching it kills you. Collect every core, then reach the exit.12 levels · 36 stars · Up to 2 Echoes replaying your steps.Endless: BFS-verified, regenerate up to 40 times, then open-room fallback.▶ PLAY — LEVEL 1∞ ENDLESS MODE? HOW TO PLAY12 ✕3 ✕4 ✕5 ✕6 ✕7 ✕8 ✕9 ✕10 ✕11 ✕12 ✕Best score: 0 · Stars: 0/36 · Levels unlocked: 1/12 · Built for OpenGame Game Jam #1"
+    },
+    {
+      "name": "08-l1-clear",
+      "elapsedMs": 18999,
+      "screen": "card",
+      "level": 1,
+      "player": {
+        "x": 5,
+        "y": 5
+      },
+      "moves": 18,
+      "attempt": 3,
+      "echoes": [
+        {
+          "path": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "i": 2,
+          "x": 3,
+          "y": 1,
+          "born": 2
+        },
+        {
+          "path": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "i": 4,
+          "x": 2,
+          "y": 1,
+          "born": 6
+        }
+      ],
+      "path": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "toast": "Your Echo waited for you. Your path replays after 3 safe moves. Loop 3",
+      "card": "✓ LEVEL CLEARFirst Signal cleared.Moves 18 (par 12) · Attempt 3 · +1400 pts · ★★Total score: 1400 · Stars: 2/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    },
+    {
+      "name": "09-l2",
+      "elapsedMs": 20890,
+      "screen": "play",
+      "level": 2,
+      "player": {
+        "x": 1,
+        "y": 1
+      },
+      "moves": 0,
+      "attempt": 1,
+      "echoes": [],
+      "path": [],
+      "toast": "Two Doors · par 19",
+      "card": "✓ LEVEL CLEARFirst Signal cleared.Moves 18 (par 12) · Attempt 3 · +1400 pts · ★★Total score: 1400 · Stars: 2/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay"
+    }
+  ]
+}
