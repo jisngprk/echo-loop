@@ -1,0 +1,110 @@
+[
+  {
+    "level": 1,
+    "moves": 8,
+    "oldPar": 12,
+    "par": 12,
+    "stars": 3,
+    "pointsIncludingKeys": 1800,
+    "cumulativeScore": 1800
+  },
+  {
+    "level": 2,
+    "moves": 15,
+    "oldPar": 19,
+    "par": 19,
+    "stars": 3,
+    "pointsIncludingKeys": 1800,
+    "cumulativeScore": 3600
+  },
+  {
+    "level": 3,
+    "moves": 11,
+    "oldPar": 16,
+    "par": 16,
+    "stars": 3,
+    "pointsIncludingKeys": 1825,
+    "cumulativeScore": 5425
+  },
+  {
+    "level": 4,
+    "moves": 19,
+    "oldPar": 24,
+    "par": 24,
+    "stars": 3,
+    "pointsIncludingKeys": 1925,
+    "cumulativeScore": 7350
+  },
+  {
+    "level": 5,
+    "moves": 23,
+    "oldPar": 30,
+    "par": 28,
+    "stars": 3,
+    "pointsIncludingKeys": 2025,
+    "cumulativeScore": 9375
+  },
+  {
+    "level": 6,
+    "moves": 17,
+    "oldPar": 22,
+    "par": 22,
+    "stars": 3,
+    "pointsIncludingKeys": 1925,
+    "cumulativeScore": 11300
+  },
+  {
+    "level": 7,
+    "moves": 17,
+    "oldPar": 22,
+    "par": 22,
+    "stars": 3,
+    "pointsIncludingKeys": 2025,
+    "cumulativeScore": 13325
+  },
+  {
+    "level": 8,
+    "moves": 18,
+    "oldPar": 23,
+    "par": 23,
+    "stars": 3,
+    "pointsIncludingKeys": 2025,
+    "cumulativeScore": 15350
+  },
+  {
+    "level": 9,
+    "moves": 22,
+    "oldPar": 27,
+    "par": 27,
+    "stars": 3,
+    "pointsIncludingKeys": 1925,
+    "cumulativeScore": 17275
+  },
+  {
+    "level": 10,
+    "moves": 31,
+    "oldPar": 36,
+    "par": 36,
+    "stars": 3,
+    "pointsIncludingKeys": 2025,
+    "cumulativeScore": 19300
+  },
+  {
+    "level": 11,
+    "moves": 17,
+    "oldPar": 22,
+    "par": 22,
+    "stars": 3,
+    "pointsIncludingKeys": 2025,
+    "cumulativeScore": 21325
+  },
+  {
+    "level": 12,
+    "moves": 21,
+    "oldPar": 27,
+    "par": 26,
+    "stars": 3,
+    "pointsIncludingKeys": 2225,
+    "cumulativeScore": 23550
+  }
+]

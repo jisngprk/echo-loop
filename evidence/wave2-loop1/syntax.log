@@ -1,0 +1,24 @@
+node --check /tmp/echo-loop-wave2/game-check.js
+exit=0
+node --check tests/solve-v23.js
+exit=0
+node --check tests/sim-freeze.js
+exit=0
+node --check tests/verify-endless.js
+exit=0
+node --check evidence/wave2-loop1/harness/playtest.js
+exit=0
+node --check evidence/wave2-loop1/harness/playtest-v21.js
+exit=0
+node --check evidence/wave2-loop1/harness/playtest-v22.js
+exit=0
+node --check evidence/wave2-loop1/harness/playtest-v23.js
+exit=0
+node --check evidence/wave2-loop1/harness/playthrough.js
+exit=0
+node --check evidence/wave2-loop1/harness/playthrough-v23.js
+exit=0
+node --check evidence/wave2-loop1/harness/reproduce-endless.js
+exit=0
+node --check evidence/wave2-loop1/harness/key-check.js
+exit=0

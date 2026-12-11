@@ -1,0 +1,67 @@
+[
+  {
+    "file": "/tmp/echo-loop-wave2/game-check.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "tests/sim-freeze.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "tests/solve-v23.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "tests/verify-endless.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/direct-play.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/key-check.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/playtest-v21.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/playtest-v22.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/playtest-v23.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/playtest.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/playthrough-v23.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/playthrough.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "evidence/wave2-loop2/harness/reproduce-endless.js",
+    "exit": 0,
+    "stderr": ""
+  }
+]

@@ -1,0 +1,10 @@
+PASS | Freeze: HUD shows 2 charges on fresh level | {"px":1,"py":1,"moves":0,"fc":2,"ft":0,"ne":0,"ei":-1,"ex":-1,"ey":-1,"attempt":1,"dying":false}
+PASS | Freeze: F with no echoes consumes nothing (charges 2, moves 0) | {"px":1,"py":1,"moves":0,"fc":2,"ft":0,"ne":0,"ei":-1,"ex":-1,"ey":-1,"attempt":1,"dying":false}
+PASS | Freeze: death spawns Echo, attempt 2, charges refilled to 2 | {"px":1,"py":1,"moves":4,"fc":2,"ft":0,"ne":1,"ei":0,"ex":1,"ey":1,"attempt":2,"dying":false}
+PASS | Freeze: echo still at start during grace (moves 7, i=0) | {"px":1,"py":2,"moves":7,"fc":2,"ft":0,"ne":1,"ei":0,"ex":1,"ey":1,"attempt":2,"dying":false}
+PASS | Freeze: F freezes (charges 2->1, timer 2, costs 1 move) | {"px":1,"py":2,"moves":8,"fc":1,"ft":2,"ne":1,"ei":0,"ex":1,"ey":1,"attempt":2,"dying":false}
+PASS | Freeze: echo frozen on move 9 (timer 1, echo unmoved) | {"px":1,"py":3,"moves":9,"fc":1,"ft":1,"ne":1,"ei":0,"ex":1,"ey":1,"attempt":2,"dying":false}
+PASS | Freeze: echo frozen on move 10 (timer 0, echo unmoved) | {"px":1,"py":2,"moves":10,"fc":1,"ft":0,"ne":1,"ei":0,"ex":1,"ey":1,"attempt":2,"dying":false}
+PASS | Freeze: echo resumes after timer expiry (i=1, at 2,1) | {"px":1,"py":3,"moves":11,"fc":1,"ft":0,"ne":1,"ei":1,"ex":2,"ey":1,"attempt":2,"dying":false}
+PASS | Freeze: second F uses last charge (0 left, timer 2) | {"px":1,"py":3,"moves":12,"fc":0,"ft":2,"ne":1,"ei":1,"ex":2,"ey":1,"attempt":2,"dying":false}
+PASS | Freeze: U undoes freeze (charge refunded 1, timer 0, moves 11) | {"px":1,"py":3,"moves":11,"fc":1,"ft":0,"ne":1,"ei":1,"ex":2,"ey":1,"attempt":2,"dying":false}

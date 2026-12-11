@@ -1,0 +1,58 @@
+[
+  {
+    "suite": "playtest",
+    "passed": 29,
+    "total": 29,
+    "expected": 29,
+    "exit": 0,
+    "ok": true
+  },
+  {
+    "suite": "playthrough-v2",
+    "passed": 14,
+    "total": 14,
+    "expected": 14,
+    "exit": 0,
+    "ok": true
+  },
+  {
+    "suite": "playtest-v21",
+    "passed": 11,
+    "total": 11,
+    "expected": 11,
+    "exit": 0,
+    "ok": true
+  },
+  {
+    "suite": "playtest-v22",
+    "passed": 16,
+    "total": 16,
+    "expected": 16,
+    "exit": 0,
+    "ok": true
+  },
+  {
+    "suite": "playthrough-v22",
+    "passed": 14,
+    "total": 14,
+    "expected": 14,
+    "exit": 0,
+    "ok": true
+  },
+  {
+    "suite": "playtest-v23",
+    "passed": 16,
+    "total": 16,
+    "expected": 16,
+    "exit": 0,
+    "ok": true
+  },
+  {
+    "suite": "playthrough-v23",
+    "passed": 15,
+    "total": 15,
+    "expected": 15,
+    "exit": 0,
+    "ok": true
+  }
+]

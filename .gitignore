@@ -1,0 +1,26 @@
+# Dependencies / tooling (none required — the game is a single HTML file)
+node_modules/
+dist/
+build/
+
+# Secrets — never commit these (the game itself needs none of these)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+*secret*
+id_rsa*
+.aws/
+.ssh/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local test artefacts (browser profiles, server logs) — live in /tmp, not the repo
+*.log

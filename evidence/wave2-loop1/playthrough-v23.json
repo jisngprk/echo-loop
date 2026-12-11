@@ -1,0 +1,80 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "test": "Spike death L3 -> Echo spawned, respawn at start, cores reset",
+      "ok": true,
+      "detail": "{\"level\":\"3\",\"cores\":\"0/2\",\"moves\":\"4/16\",\"echoes\":\"1\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. Warp gates (⤳) teleport you between paired gates — some cores and exits are only reachable through them. No account, no download, no server — it runs entirely in your browser.▶ PLAY — LEVEL 12∞ ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 · Stars: 0/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "test": "Level 1 First Signal cleared in browser",
+      "ok": true,
+      "detail": "moves 8 (optimal 8) par 12 stars ★★★ | ✓ LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) · Attempt 1 · +1800 pts · ★★★"
+    },
+    {
+      "test": "Level 2 Two Doors cleared in browser",
+      "ok": true,
+      "detail": "moves 15 (optimal 15) par 19 stars ★★★ | ✓ LEVEL CLEARTwo Doors cleared.Moves 15 (par 19) · Attempt 1 · +1800 pts · ★★★To"
+    },
+    {
+      "test": "Level 3 Spike Alley cleared in browser",
+      "ok": true,
+      "detail": "moves 11 (optimal 11) par 16 stars ★★★ | ✓ LEVEL CLEARSpike Alley cleared.Moves 11 (par 16) · Attempt 1 · +1825 pts · ★★★"
+    },
+    {
+      "test": "Level 4 The Key cleared in browser",
+      "ok": true,
+      "detail": "moves 19 (optimal 19) par 24 stars ★★★ | ✓ LEVEL CLEARThe Key cleared.Moves 19 (par 24) · Attempt 1 · +1825 pts · ★★★Tota"
+    },
+    {
+      "test": "Level 5 Crossroads cleared in browser",
+      "ok": true,
+      "detail": "moves 23 (optimal 23) par 30 stars ★★★ | ✓ LEVEL CLEARCrossroads cleared.Moves 23 (par 30) · Attempt 1 · +2075 pts · ★★★T"
+    },
+    {
+      "test": "Level 6 Locked Garden cleared in browser",
+      "ok": true,
+      "detail": "moves 17 (optimal 17) par 22 stars ★★★ | ✓ LEVEL CLEARLocked Garden cleared.Moves 17 (par 22) · Attempt 1 · +1825 pts · ★"
+    },
+    {
+      "test": "Level 7 Echo Chamber cleared in browser",
+      "ok": true,
+      "detail": "moves 17 (optimal 17) par 22 stars ★★★ | ✓ LEVEL CLEAREcho Chamber cleared.Moves 17 (par 22) · Attempt 1 · +2025 pts · ★★"
+    },
+    {
+      "test": "Level 8 Spike Maze cleared in browser",
+      "ok": true,
+      "detail": "moves 18 (optimal 18) par 23 stars ★★★ | ✓ LEVEL CLEARSpike Maze cleared.Moves 18 (par 23) · Attempt 1 · +2025 pts · ★★★T"
+    },
+    {
+      "test": "Level 9 Two Keys cleared in browser",
+      "ok": true,
+      "detail": "moves 22 (optimal 22) par 27 stars ★★★ | ✓ LEVEL CLEARTwo Keys cleared.Moves 22 (par 27) · Attempt 1 · +1825 pts · ★★★Tot"
+    },
+    {
+      "test": "Level 10 The Gauntlet cleared in browser",
+      "ok": true,
+      "detail": "moves 31 (optimal 31) par 36 stars ★★★ | ✓ LEVEL CLEARThe Gauntlet cleared.Moves 31 (par 36) · Attempt 1 · +2025 pts · ★★"
+    },
+    {
+      "test": "Level 11 Mirror City cleared in browser",
+      "ok": true,
+      "detail": "moves 17 (optimal 17) par 22 stars ★★★ | ✓ LEVEL CLEARMirror City cleared.Moves 17 (par 22) · Attempt 1 · +2025 pts · ★★★"
+    },
+    {
+      "test": "Level 12 Last Broadcast cleared in browser",
+      "ok": true,
+      "detail": "moves 21 (optimal 21) par 27 stars ★★★ | ★ ALL SIGNALS RESTOREDLast Broadcast cleared.Moves 21 (par 27) · Attempt 1 · +22"
+    },
+    {
+      "test": "All 12 levels cleared, 36 stars and 23625 points recorded",
+      "ok": true,
+      "detail": " ★ ★4 ★ ★ ★5 ★ ★ ★6 ★ ★ ★7 ★ ★ ★8 ★ ★ ★9 ★ ★ ★10 ★ ★ ★11 ★ ★ ★12 ★ ★ ★Best score: 23625 · Stars: 36/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1"
+    },
+    {
+      "test": "No JS/page errors during playthrough",
+      "ok": true,
+      "detail": "none"
+    }
+  ]
+}

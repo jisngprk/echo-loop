@@ -1,0 +1,85 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "test": "Warp L9: stepping on gate A (6,3) teleports to B (8,1) in 7 moves",
+      "ok": true,
+      "detail": "{\"px\":8,\"py\":1,\"moves\":7,\"fc\":2,\"ft\":0,\"ne\":0,\"ei\":-1,\"ex\":-1,\"ey\":-1,\"attempt\":1,\"dying\":false}"
+    },
+    {
+      "test": "Warp L9: stepping on gate B again returns to A (6,3), 9 moves",
+      "ok": true,
+      "detail": "{\"px\":6,\"py\":3,\"moves\":9,\"fc\":2,\"ft\":0,\"ne\":0,\"ei\":-1,\"ex\":-1,\"ey\":-1,\"attempt\":1,\"dying\":false}"
+    },
+    {
+      "test": "Warp L9: click-to-move to sealed chamber routes through a gate (teleport observed)",
+      "ok": true,
+      "detail": "end={\"px\":9,\"py\":6,\"moves\":13,\"fc\":2,\"ft\":0,\"ne\":0,\"ei\":-1,\"ex\":-1,\"ey\":-1,\"attempt\":1,\"dying\":false} samples=[[1,1],[1,1],[2,1],[3,1],[4,1],[5,1],[8,1],[9,1],[9,2],[9,3],[9,5],[9,6]]"
+    },
+    {
+      "test": "Warp Echo: death after warp trip spawns 1 Echo, attempt 2",
+      "ok": true,
+      "detail": "{\"px\":1,\"py\":1,\"moves\":30,\"fc\":2,\"ft\":0,\"ne\":1,\"ei\":0,\"ex\":1,\"ey\":1,\"attempt\":2,\"dying\":false}"
+    },
+    {
+      "test": "Warp Echo: echo teleports with the route (i=13 at (8,1) after 16 moves)",
+      "ok": true,
+      "detail": "{\"px\":9,\"py\":3,\"moves\":46,\"fc\":2,\"ft\":0,\"ne\":1,\"ei\":13,\"ex\":8,\"ey\":1,\"attempt\":2,\"dying\":false}"
+    },
+    {
+      "test": "Warp Echo: player unharmed while echo replays (attempt still 2)",
+      "ok": true,
+      "detail": "{\"px\":9,\"py\":3,\"moves\":46,\"fc\":2,\"ft\":0,\"ne\":1,\"ei\":13,\"ex\":8,\"ey\":1,\"attempt\":2,\"dying\":false}"
+    },
+    {
+      "test": "Warp L11: click-to-move to exit teleports through gate, ends at exit in 9 moves",
+      "ok": true,
+      "detail": "{\"px\":10,\"py\":7,\"moves\":9,\"fc\":2,\"ft\":0,\"ne\":0,\"ei\":-1,\"ex\":-1,\"ey\":-1,\"attempt\":1,\"dying\":false} jumped=true"
+    },
+    {
+      "test": "Endless sector 1 generated with exactly one warp pair",
+      "ok": true,
+      "detail": "######### | #Po.#^.## | #1.^.o..# | #.....#^# | #^1.^o.^# | #...#..E# | #########"
+    },
+    {
+      "test": "Endless sector 1 solvable with warp-aware BFS",
+      "ok": true,
+      "detail": "solution=12 keys, warpUsed=false"
+    },
+    {
+      "test": "Endless sector 1 cleared in browser",
+      "ok": true,
+      "detail": "✓ LEVEL CLEARSector 1 cleared.Moves 12 (par 20) · Attempt 1 · +2100 pt"
+    },
+    {
+      "test": "Endless: solution did not need the warp (clear still counts)",
+      "ok": true,
+      "detail": "warpUsed=false"
+    },
+    {
+      "test": "Freeze regression: HUD shows 2 charges on fresh level",
+      "ok": true,
+      "detail": "{\"px\":1,\"py\":1,\"moves\":0,\"fc\":2,\"ft\":0,\"ne\":0,\"ei\":-1,\"ex\":-1,\"ey\":-1,\"attempt\":1,\"dying\":false}"
+    },
+    {
+      "test": "Freeze regression: F with no echoes consumes nothing",
+      "ok": true,
+      "detail": "{\"px\":1,\"py\":1,\"moves\":0,\"fc\":2,\"ft\":0,\"ne\":0,\"ei\":-1,\"ex\":-1,\"ey\":-1,\"attempt\":1,\"dying\":false}"
+    },
+    {
+      "test": "Freeze regression: L3 spike death spawns Echo, charges refilled",
+      "ok": true,
+      "detail": "{\"px\":1,\"py\":1,\"moves\":4,\"fc\":2,\"ft\":0,\"ne\":1,\"ei\":0,\"ex\":1,\"ey\":1,\"attempt\":2,\"dying\":false}"
+    },
+    {
+      "test": "Freeze regression: F freezes (charges 2->1, timer 2, costs 1 move)",
+      "ok": true,
+      "detail": "{\"px\":1,\"py\":1,\"moves\":5,\"fc\":1,\"ft\":2,\"ne\":1,\"ei\":0,\"ex\":1,\"ey\":1,\"attempt\":2,\"dying\":false}"
+    },
+    {
+      "test": "No JS/page errors during v2.3 tests",
+      "ok": true,
+      "detail": "none"
+    }
+  ]
+}

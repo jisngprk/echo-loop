@@ -1,0 +1,611 @@
+{
+  "browser": "Chrome/158.0.8127.123",
+  "errors": [],
+  "inputReadbackMs": {
+    "median": 93,
+    "p95": 224,
+    "max": 818,
+    "samples": 437
+  },
+  "rows": [
+    {
+      "kind": "fixed",
+      "level": 1,
+      "dimensions": [
+        9,
+        7
+      ],
+      "walls": 0,
+      "spikes": 0,
+      "interior": 35,
+      "moves": 8,
+      "par": 12,
+      "score": 1800,
+      "card": "✓ LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) · Attempt 1 · +1800 pts · ★★★Total score: 1800 · Stars: 3/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "#########",
+        "#P..o...#",
+        "#.......#",
+        "#...o...#",
+        "#.......#",
+        "#....E..#",
+        "#########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 2,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 4,
+      "spikes": 0,
+      "interior": 40,
+      "moves": 15,
+      "par": 19,
+      "score": 3600,
+      "card": "✓ LEVEL CLEARTwo Doors cleared.Moves 15 (par 19) · Attempt 1 · +1800 pts · ★★★Total score: 3600 · Stars: 6/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "##########",
+        "#P..#....#",
+        "#...#.o..#",
+        "#.o.#....#",
+        "#...#..E.#",
+        "#........#",
+        "##########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 3,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 8,
+      "spikes": 2,
+      "interior": 40,
+      "moves": 11,
+      "par": 16,
+      "score": 5425,
+      "card": "✓ LEVEL CLEARSpike Alley cleared.Moves 11 (par 16) · Attempt 1 · +1825 pts · ★★★Total score: 5425 · Stars: 9/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "##########",
+        "#P...^...#",
+        "#.##.##..#",
+        "#..o...o.#",
+        "#.##.##..#",
+        "#....^..E#",
+        "##########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 4,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 8,
+      "spikes": 0,
+      "interior": 40,
+      "moves": 19,
+      "par": 24,
+      "score": 7350,
+      "card": "✓ LEVEL CLEARThe Key cleared.Moves 19 (par 24) · Attempt 1 · +1825 pts · ★★★Total score: 7350 · Stars: 12/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "##########",
+        "#P..k....#",
+        "#.####.#.#",
+        "#....#...#",
+        "#.o..#.o.#",
+        "#....#..E#",
+        "##########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 5,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 11,
+      "spikes": 1,
+      "interior": 54,
+      "moves": 23,
+      "par": 30,
+      "score": 9425,
+      "card": "✓ LEVEL CLEARCrossroads cleared.Moves 23 (par 30) · Attempt 1 · +2075 pts · ★★★Total score: 9425 · Stars: 15/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "###########",
+        "#P...#....#",
+        "#.o..#.o..#",
+        "#....#....#",
+        "#.####.####",
+        "#..o...^..#",
+        "#....#...E#",
+        "###########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 6,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 13,
+      "spikes": 2,
+      "interior": 54,
+      "moves": 17,
+      "par": 22,
+      "score": 11350,
+      "card": "✓ LEVEL CLEARLocked Garden cleared.Moves 17 (par 22) · Attempt 1 · +1825 pts · ★★★Total score: 11350 · Stars: 18/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "###########",
+        "#P..k.....#",
+        "#.##.##.#.#",
+        "#..o.#..o.#",
+        "#.##.#.##.#",
+        "#..^.#..^.#",
+        "#....#...E#",
+        "###########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 7,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 12,
+      "spikes": 0,
+      "interior": 40,
+      "moves": 17,
+      "par": 22,
+      "score": 13375,
+      "card": "✓ LEVEL CLEAREcho Chamber cleared.Moves 17 (par 22) · Attempt 1 · +2025 pts · ★★★Total score: 13375 · Stars: 21/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "##########",
+        "#P.......#",
+        "#.######.#",
+        "#.#o..o#.#",
+        "#.#.##.#.#",
+        "#...o...E#",
+        "##########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 8,
+      "dimensions": [
+        11,
+        9
+      ],
+      "walls": 14,
+      "spikes": 4,
+      "interior": 63,
+      "moves": 18,
+      "par": 23,
+      "score": 15400,
+      "card": "✓ LEVEL CLEARSpike Maze cleared.Moves 18 (par 23) · Attempt 1 · +2025 pts · ★★★Total score: 15400 · Stars: 24/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "###########",
+        "#P..^.....#",
+        "#.##.##.#.#",
+        "#..o..^..o#",
+        "#.##.##.#.#",
+        "#..^..o...#",
+        "#.##.##...#",
+        "#....^...E#",
+        "###########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 9,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 18,
+      "spikes": 1,
+      "interior": 54,
+      "moves": 22,
+      "par": 27,
+      "score": 17325,
+      "card": "✓ LEVEL CLEARTwo Keys cleared.Moves 22 (par 27) · Attempt 1 · +1825 pts · ★★★Total score: 17325 · Stars: 27/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "###########",
+        "#P.k...#1.#",
+        "#.###.###.#",
+        "#...#.1##.#",
+        "#.o.#.k#o.#",
+        "#...#.###.#",
+        "#.^...##E.#",
+        "###########"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 10,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 20,
+      "spikes": 4,
+      "interior": 70,
+      "moves": 31,
+      "par": 36,
+      "score": 19350,
+      "card": "✓ LEVEL CLEARThe Gauntlet cleared.Moves 31 (par 36) · Attempt 1 · +2025 pts · ★★★Total score: 19350 · Stars: 30/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "############",
+        "#P...^.....#",
+        "#.####.###.#",
+        "#..o...^..o#",
+        "#.##.#####.#",
+        "#....^.....#",
+        "#.####.##..#",
+        "#..o..^...E#",
+        "############"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 11,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 18,
+      "spikes": 1,
+      "interior": 70,
+      "moves": 17,
+      "par": 22,
+      "score": 21375,
+      "card": "✓ LEVEL CLEARMirror City cleared.Moves 17 (par 22) · Attempt 1 · +2025 pts · ★★★Total score: 21375 · Stars: 33/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay",
+      "map": [
+        "############",
+        "#P..#...k..#",
+        "#.o.#.###..#",
+        "#...#...#.2#",
+        "#.###.#.#..#",
+        "#..o..#..o.#",
+        "#2^.#.#.##.#",
+        "#....#....E#",
+        "############"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "level": 12,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 18,
+      "spikes": 3,
+      "interior": 70,
+      "moves": 21,
+      "par": 27,
+      "score": 23625,
+      "card": "★ ALL SIGNALS RESTOREDLast Broadcast cleared.Moves 21 (par 27) · Attempt 1 · +2250 pts · ★★★Total score: 23625 · Stars: 36/36 · Your echoes are gone — for now.↺ Play againLevel select↻ Replay",
+      "map": [
+        "############",
+        "#P.....k...#",
+        "#.##.##.##.#",
+        "#..o..^3.o.#",
+        "#.####.##..#",
+        "#3.^...#..^#",
+        "#.o.##.#.o.#",
+        "#....#...#E#",
+        "############"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 1,
+      "dimensions": [
+        9,
+        7
+      ],
+      "walls": 4,
+      "spikes": 6,
+      "interior": 35,
+      "moves": 12,
+      "par": 20,
+      "score": 25725,
+      "card": "✓ LEVEL CLEARSector 1 cleared.Moves 12 (par 20) · Attempt 1 · +2100 pts · Total score: 25725 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "#########",
+        "#Po.#^.##",
+        "#1.^.o..#",
+        "#.....#^#",
+        "#^1.^o.^#",
+        "#...#..E#",
+        "#########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 2,
+      "dimensions": [
+        9,
+        7
+      ],
+      "walls": 5,
+      "spikes": 5,
+      "interior": 35,
+      "moves": 18,
+      "par": 20,
+      "score": 27675,
+      "card": "✓ LEVEL CLEARSector 2 cleared.Moves 18 (par 20) · Attempt 1 · +1950 pts · Total score: 27675 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "#########",
+        "#P.#^.o.#",
+        "#^..o1..#",
+        "#..#....#",
+        "#1##....#",
+        "#.^#o^^E#",
+        "#########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 3,
+      "dimensions": [
+        9,
+        7
+      ],
+      "walls": 5,
+      "spikes": 6,
+      "interior": 35,
+      "moves": 17,
+      "par": 20,
+      "score": 29650,
+      "card": "✓ LEVEL CLEARSector 3 cleared.Moves 17 (par 20) · Attempt 1 · +1975 pts · Total score: 29650 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "#########",
+        "#P^..1.##",
+        "#..^.^.##",
+        "#..o#o.^#",
+        "#.....^.#",
+        "#o^#.#1E#",
+        "#########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 4,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 6,
+      "spikes": 2,
+      "interior": 40,
+      "moves": 14,
+      "par": 20,
+      "score": 31700,
+      "card": "✓ LEVEL CLEARSector 4 cleared.Moves 14 (par 20) · Attempt 1 · +2050 pts · Total score: 31700 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "##########",
+        "#P11.....#",
+        "#..#.^.o.#",
+        "#o..#....#",
+        "#...#...^#",
+        "####...oE#",
+        "##########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 5,
+      "dimensions": [
+        10,
+        8
+      ],
+      "walls": 8,
+      "spikes": 5,
+      "interior": 48,
+      "moves": 19,
+      "par": 20,
+      "score": 33625,
+      "card": "✓ LEVEL CLEARSector 5 cleared.Moves 19 (par 20) · Attempt 1 · +1925 pts · Total score: 33625 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "##########",
+        "#Po..1..^#",
+        "#^.......#",
+        "#o.#^.#.o#",
+        "##..#...##",
+        "#^...#..1#",
+        "##...#.^E#",
+        "##########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 6,
+      "dimensions": [
+        10,
+        8
+      ],
+      "walls": 5,
+      "spikes": 9,
+      "interior": 48,
+      "moves": 14,
+      "par": 20,
+      "score": 35675,
+      "card": "✓ LEVEL CLEARSector 6 cleared.Moves 14 (par 20) · Attempt 1 · +2050 pts · Total score: 35675 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "##########",
+        "#P.1#...^#",
+        "#....o...#",
+        "##.^.^.#.#",
+        "#1^^o....#",
+        "#.^...^..#",
+        "#.^^##.oE#",
+        "##########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 7,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 11,
+      "spikes": 5,
+      "interior": 54,
+      "moves": 13,
+      "par": 20,
+      "score": 37750,
+      "card": "✓ LEVEL CLEARSector 7 cleared.Moves 13 (par 20) · Attempt 1 · +2075 pts · Total score: 37750 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "###########",
+        "#Po#^1.#..#",
+        "#.o.#.#..##",
+        "###.....^.#",
+        "#.#..o1.^.#",
+        "#.#.#.....#",
+        "##...^..^E#",
+        "###########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 8,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 7,
+      "spikes": 6,
+      "interior": 54,
+      "moves": 25,
+      "par": 20,
+      "score": 39650,
+      "card": "✓ LEVEL CLEARSector 8 cleared.Moves 25 (par 20) · Attempt 1 · +1900 pts · Total score: 39650 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "###########",
+        "#P...#1...#",
+        "#..o..^..##",
+        "#^.1.....##",
+        "#..^^#..#.#",
+        "#o.#o...^.#",
+        "#.#.^....E#",
+        "###########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 9,
+      "dimensions": [
+        11,
+        9
+      ],
+      "walls": 10,
+      "spikes": 9,
+      "interior": 63,
+      "moves": 21,
+      "par": 20,
+      "score": 41550,
+      "card": "✓ LEVEL CLEARSector 9 cleared.Moves 21 (par 20) · Attempt 1 · +1900 pts · Total score: 41550 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "###########",
+        "#P..o.#..o#",
+        "#^.^#...^##",
+        "#^..#..#..#",
+        "#^^.#.....#",
+        "#..^.#o^#.#",
+        "##..^..11.#",
+        "#......#.E#",
+        "###########"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 10,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 11,
+      "spikes": 11,
+      "interior": 70,
+      "moves": 21,
+      "par": 20,
+      "score": 43450,
+      "card": "✓ LEVEL CLEARSector 10 cleared.Moves 21 (par 20) · Attempt 1 · +1900 pts · Total score: 43450 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "############",
+        "#P.#^^.o...#",
+        "#.....^....#",
+        "#...^##....#",
+        "#^#.^..1^.^#",
+        "#....#.#...#",
+        "#^#1o.#.#o.#",
+        "##^^.#....E#",
+        "############"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 11,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 12,
+      "spikes": 9,
+      "interior": 70,
+      "moves": 21,
+      "par": 20,
+      "score": 45350,
+      "card": "✓ LEVEL CLEARSector 11 cleared.Moves 21 (par 20) · Attempt 1 · +1900 pts · Total score: 45350 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "############",
+        "#P....^o#..#",
+        "#.o.^....#.#",
+        "#...##^^...#",
+        "#^..#.^.1.^#",
+        "#....##.#..#",
+        "#.#...#^#..#",
+        "#..^.1.#o.E#",
+        "############"
+      ]
+    },
+    {
+      "kind": "endless",
+      "level": 12,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 14,
+      "spikes": 10,
+      "interior": 70,
+      "moves": 23,
+      "par": 20,
+      "score": 47250,
+      "card": "✓ LEVEL CLEARSector 12 cleared.Moves 23 (par 20) · Attempt 1 · +1900 pts · Total score: 47250 · Stars: 36/36 · Your echoes are gone — for now.▶ Next levelLevel selectEndless again",
+      "map": [
+        "############",
+        "#P.o..1...^#",
+        "#...^^.#.#.#",
+        "#...o.....##",
+        "#####^#..###",
+        "#.^^..^.##.#",
+        "#^#...#....#",
+        "#o.1..^^..E#",
+        "############"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,499 @@
+{
+  "dimensions": [
+    9,
+    7
+  ],
+  "seedFormula": "1000 + i * 7919; i=0..29",
+  "rows": [
+    {
+      "seed": 1000,
+      "map": [
+        "#########",
+        "#P.^..#^#",
+        "#.^..o#o#",
+        "#.###...#",
+        "#.1#^.1o#",
+        "#.#^#^.E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 14
+    },
+    {
+      "seed": 8919,
+      "map": [
+        "#########",
+        "#P1.#o1.#",
+        "#.......#",
+        "#.#.^.o.#",
+        "#^#.#.o.#",
+        "#...##.E#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 8
+    },
+    {
+      "seed": 16838,
+      "map": [
+        "#########",
+        "#P..o1^^#",
+        "#..##.^^#",
+        "#1o.#..##",
+        "##..#...#",
+        "#....o^E#",
+        "#########"
+      ],
+      "attempts": 3,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 14
+    },
+    {
+      "seed": 24757,
+      "map": [
+        "#########",
+        "#P...#.1#",
+        "#..o#...#",
+        "#.#1o.#^#",
+        "##.^#.o.#",
+        "#.#....E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 12
+    },
+    {
+      "seed": 32676,
+      "map": [
+        "#########",
+        "#P.#....#",
+        "#..1.o.##",
+        "##.^#^.##",
+        "#^..^#^.#",
+        "#.o.1.oE#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 14
+    },
+    {
+      "seed": 40595,
+      "map": [
+        "#########",
+        "#P..^o.##",
+        "#o^..1.##",
+        "#.^##^o.#",
+        "#.#1#...#",
+        "#^^....E#",
+        "#########"
+      ],
+      "attempts": 5,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 16
+    },
+    {
+      "seed": 48514,
+      "map": [
+        "#########",
+        "#P.##^^.#",
+        "#...#.###",
+        "#1..#^oo#",
+        "#.o..#..#",
+        "#..^#.1E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 11
+    },
+    {
+      "seed": 56433,
+      "map": [
+        "#########",
+        "#P..o..1#",
+        "#..o..^^#",
+        "###^^..o#",
+        "#....^..#",
+        "#.##..1E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 12
+    },
+    {
+      "seed": 64352,
+      "map": [
+        "#########",
+        "#P.#.^#.#",
+        "#.o.o#^##",
+        "#.#.1...#",
+        "#^....o^#",
+        "#...#.1E#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 10
+    },
+    {
+      "seed": 72271,
+      "map": [
+        "#########",
+        "#P...1..#",
+        "#..^1..^#",
+        "##.#.o#^#",
+        "##..#...#",
+        "#^..o.oE#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 12
+    },
+    {
+      "seed": 80190,
+      "map": [
+        "#########",
+        "#Po.1##^#",
+        "#.^.#^#.#",
+        "#.^##..^#",
+        "#o.....o#",
+        "#..1...E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 12
+    },
+    {
+      "seed": 88109,
+      "map": [
+        "#########",
+        "#P^^^...#",
+        "#...^o#.#",
+        "#1..###o#",
+        "#.#o....#",
+        "#.^...1E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 22
+    },
+    {
+      "seed": 96028,
+      "map": [
+        "#########",
+        "#P.1..^##",
+        "#o.1#..##",
+        "#.#...^o#",
+        "#o#.#...#",
+        "#..^.#.E#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 17
+    },
+    {
+      "seed": 103947,
+      "map": [
+        "#########",
+        "#P.#oo^.#",
+        "#..#.#..#",
+        "#..#..#.#",
+        "#.1#..1.#",
+        "#.#o..^E#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 24
+    },
+    {
+      "seed": 111866,
+      "map": [
+        "#########",
+        "#P..#^^##",
+        "#.o..o..#",
+        "#....#..#",
+        "##^.1..1#",
+        "##o....E#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 15
+    },
+    {
+      "seed": 119785,
+      "map": [
+        "#########",
+        "#P.....##",
+        "#^^##.#1#",
+        "#.^.oo..#",
+        "#..^##o.#",
+        "#^...1.E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 12
+    },
+    {
+      "seed": 127704,
+      "map": [
+        "#########",
+        "#P..###.#",
+        "#^..###o#",
+        "#1.1o#..#",
+        "#..^.^o.#",
+        "#^.....E#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 16
+    },
+    {
+      "seed": 135623,
+      "map": [
+        "#########",
+        "#P.^#1.##",
+        "#.o#^^#^#",
+        "##1..##.#",
+        "#...o..o#",
+        "#....^.E#",
+        "#########"
+      ],
+      "attempts": 3,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 12
+    },
+    {
+      "seed": 143542,
+      "map": [
+        "#########",
+        "#P^^...^#",
+        "#.oo...##",
+        "#.#.#^###",
+        "#.#o..1.#",
+        "#..1.#.E#",
+        "#########"
+      ],
+      "attempts": 3,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 8
+    },
+    {
+      "seed": 151461,
+      "map": [
+        "#########",
+        "#P......#",
+        "#o.#.1#.#",
+        "#^.^1.#.#",
+        "#o.#..o.#",
+        "#...##.E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 18
+    },
+    {
+      "seed": 159380,
+      "map": [
+        "#########",
+        "#P.#o.###",
+        "#.o1..o^#",
+        "#^..^.1.#",
+        "#.#..^..#",
+        "##.....E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 12
+    },
+    {
+      "seed": 167299,
+      "map": [
+        "#########",
+        "#P^##.^.#",
+        "#...1.1.#",
+        "#..o..#.#",
+        "#.^.#..^#",
+        "#o.###oE#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 14
+    },
+    {
+      "seed": 175218,
+      "map": [
+        "#########",
+        "#P^##...#",
+        "#...#..o#",
+        "#o##^.#1#",
+        "#..1^.o.#",
+        "##...^^E#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 13
+    },
+    {
+      "seed": 183137,
+      "map": [
+        "#########",
+        "#P.^....#",
+        "#.o^..^.#",
+        "#.o####^#",
+        "#.o.^..^#",
+        "##..11.E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 9
+    },
+    {
+      "seed": 191056,
+      "map": [
+        "#########",
+        "#P.^#..^#",
+        "#...^#.##",
+        "#....o.##",
+        "#o1.^...#",
+        "#.#^.o1E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 11
+    },
+    {
+      "seed": 198975,
+      "map": [
+        "#########",
+        "#P1.^..^#",
+        "#....^..#",
+        "#..^#o^##",
+        "#oo#.1..#",
+        "#.#..#.E#",
+        "#########"
+      ],
+      "attempts": 3,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 14
+    },
+    {
+      "seed": 206894,
+      "map": [
+        "#########",
+        "#P^.....#",
+        "#.^o^#o^#",
+        "#.....o.#",
+        "#..##^..#",
+        "###11^.E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 14
+    },
+    {
+      "seed": 214813,
+      "map": [
+        "#########",
+        "#P.^#..o#",
+        "#^.o#.^.#",
+        "#....o1.#",
+        "#.^.##.1#",
+        "##^..#.E#",
+        "#########"
+      ],
+      "attempts": 2,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 14
+    },
+    {
+      "seed": 222732,
+      "map": [
+        "#########",
+        "#P.....^#",
+        "#..^.#1##",
+        "#.o#..#.#",
+        "#1#o#.^^#",
+        "##....oE#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 20
+    },
+    {
+      "seed": 230651,
+      "map": [
+        "#########",
+        "#P.#.#.o#",
+        "#...^##.#",
+        "##o...#.#",
+        "#...1o.1#",
+        "#^..#^.E#",
+        "#########"
+      ],
+      "attempts": 1,
+      "solvable": true,
+      "independentSolvable": true,
+      "moves": 15
+    }
+  ],
+  "fallbackCount": 0,
+  "forcedFallback": [
+    "#########",
+    "#P.....o#",
+    "#.......#",
+    "#...o...#",
+    "#.......#",
+    "#o.....E#",
+    "#########"
+  ]
+}

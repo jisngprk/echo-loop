@@ -1,0 +1,13 @@
+level | par | opt | 1-death total w/ FREEZE | 1-death total w/o FREEZE | verdict
+L1 First Signal    par=12 opt=8 freeze=- nofreeze=- :: no spikes: no attempt-1 death possible
+L2 Two Doors       par=19 opt=15 freeze=- nofreeze=- :: no spikes: no attempt-1 death possible
+L3 Spike Alley     par=16 opt=11 freeze=15 nofreeze=15 :: 1-death win within par either way
+L4 The Key         par=24 opt=19 freeze=- nofreeze=- :: no spikes: no attempt-1 death possible
+L5 Crossroads      par=30 opt=23 freeze=33 nofreeze=33 :: 1-death win exceeds par either way
+L6 Locked Garden   par=22 opt=17 freeze=23 nofreeze=23 :: 1-death win exceeds par either way
+L7 Echo Chamber    par=22 opt=17 freeze=- nofreeze=- :: no spikes: no attempt-1 death possible
+L8 Spike Maze      par=23 opt=18 freeze=21 nofreeze=21 :: 1-death win within par either way
+L9 Two Keys        par=27 opt=22 freeze=28 nofreeze=28 :: 1-death win exceeds par either way
+L10 The Gauntlet    par=36 opt=31 freeze=35 nofreeze=35 :: 1-death win within par either way
+L11 Mirror City     par=22 opt=17 freeze=23 nofreeze=23 :: 1-death win exceeds par either way
+L12 Last Broadcast  par=27 opt=21 freeze=25 nofreeze=25 :: 1-death win within par either way

@@ -1,0 +1,13 @@
+L1 First Signal    par=12 optWarp=8 optNoWarp=8 warpInOptimal=false
+L2 Two Doors       par=19 optWarp=15 optNoWarp=15 warpInOptimal=false
+L3 Spike Alley     par=16 optWarp=11 optNoWarp=11 warpInOptimal=false
+L4 The Key         par=24 optWarp=19 optNoWarp=19 warpInOptimal=false
+L5 Crossroads      par=30 optWarp=23 optNoWarp=23 warpInOptimal=false
+L6 Locked Garden   par=22 optWarp=17 optNoWarp=17 warpInOptimal=false
+L7 Echo Chamber    par=22 optWarp=17 optNoWarp=17 warpInOptimal=false
+L8 Spike Maze      par=23 optWarp=18 optNoWarp=18 warpInOptimal=false
+L9 Two Keys        par=27 optWarp=22 optNoWarp=NONE warpInOptimal=true
+L10 The Gauntlet    par=36 optWarp=31 optNoWarp=31 warpInOptimal=false
+L11 Mirror City     par=22 optWarp=17 optNoWarp=21 warpInOptimal=true
+L12 Last Broadcast  par=27 optWarp=21 optNoWarp=27 warpInOptimal=true
+wrote solutions-v23.json

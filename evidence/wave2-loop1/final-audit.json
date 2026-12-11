@@ -1,0 +1,17 @@
+{
+  "planUnchanged": true,
+  "phase2AppendOnly": true,
+  "noCommit": true,
+  "browserPassed": 115,
+  "browserTotal": 115,
+  "keyChecks": {
+    "pickup100": true,
+    "pickupToast": true,
+    "sound": true,
+    "absorbed": true,
+    "absorbToast": true,
+    "hud": true,
+    "scoreHUD": true,
+    "noErrors": true
+  }
+}

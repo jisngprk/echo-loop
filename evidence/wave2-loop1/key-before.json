@@ -1,0 +1,68 @@
+{
+  "before": {
+    "player": {
+      "x": 1,
+      "y": 1
+    },
+    "keys": 0,
+    "score": 0,
+    "dying": false,
+    "attempt": 1,
+    "echoes": 0,
+    "toast": "Locked Garden · par 22",
+    "hudKey": null,
+    "hudScore": "0",
+    "keySounds": 0
+  },
+  "pickup": {
+    "player": {
+      "x": 4,
+      "y": 1
+    },
+    "keys": 1,
+    "score": 100,
+    "dying": false,
+    "attempt": 1,
+    "echoes": 0,
+    "toast": "KEY +100 — it will absorb one spike hit",
+    "hudKey": null,
+    "hudScore": "100",
+    "keySounds": 1
+  },
+  "absorbed": {
+    "player": {
+      "x": 3,
+      "y": 5
+    },
+    "keys": 0,
+    "score": 100,
+    "dying": false,
+    "attempt": 1,
+    "echoes": 0,
+    "toast": "KEY absorbed the spike! 0 left",
+    "hudKey": null,
+    "hudScore": "100",
+    "keySounds": 1
+  },
+  "steps": [
+    "ArrowRight",
+    "ArrowRight",
+    "ArrowRight",
+    "ArrowDown",
+    "ArrowDown",
+    "ArrowDown",
+    "ArrowDown",
+    "ArrowLeft"
+  ],
+  "checks": {
+    "pickup100": true,
+    "pickupToast": true,
+    "sound": true,
+    "absorbed": true,
+    "absorbToast": true,
+    "hud": false,
+    "scoreHUD": true,
+    "noErrors": true
+  },
+  "errors": []
+}

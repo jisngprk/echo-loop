@@ -1,0 +1,102 @@
+[
+  {
+    "level": 1,
+    "name": "First Signal",
+    "par": 12,
+    "opt": 8,
+    "note": "no spikes: no attempt-1 death possible"
+  },
+  {
+    "level": 2,
+    "name": "Two Doors",
+    "par": 19,
+    "opt": 15,
+    "note": "no spikes: no attempt-1 death possible"
+  },
+  {
+    "level": 3,
+    "name": "Spike Alley",
+    "par": 16,
+    "opt": 11,
+    "deathSpikes": 2,
+    "best1DeathFreeze": 15,
+    "best1DeathNoFreeze": 15
+  },
+  {
+    "level": 4,
+    "name": "The Key",
+    "par": 24,
+    "opt": 19,
+    "note": "no spikes: no attempt-1 death possible"
+  },
+  {
+    "level": 5,
+    "name": "Crossroads",
+    "par": 30,
+    "opt": 23,
+    "deathSpikes": 1,
+    "best1DeathFreeze": 33,
+    "best1DeathNoFreeze": 33
+  },
+  {
+    "level": 6,
+    "name": "Locked Garden",
+    "par": 22,
+    "opt": 17,
+    "deathSpikes": 1,
+    "best1DeathFreeze": 23,
+    "best1DeathNoFreeze": 23
+  },
+  {
+    "level": 7,
+    "name": "Echo Chamber",
+    "par": 22,
+    "opt": 17,
+    "note": "no spikes: no attempt-1 death possible"
+  },
+  {
+    "level": 8,
+    "name": "Spike Maze",
+    "par": 23,
+    "opt": 18,
+    "deathSpikes": 4,
+    "best1DeathFreeze": 21,
+    "best1DeathNoFreeze": 21
+  },
+  {
+    "level": 9,
+    "name": "Two Keys",
+    "par": 27,
+    "opt": 22,
+    "deathSpikes": 1,
+    "best1DeathFreeze": 28,
+    "best1DeathNoFreeze": 28
+  },
+  {
+    "level": 10,
+    "name": "The Gauntlet",
+    "par": 36,
+    "opt": 31,
+    "deathSpikes": 4,
+    "best1DeathFreeze": 35,
+    "best1DeathNoFreeze": 35
+  },
+  {
+    "level": 11,
+    "name": "Mirror City",
+    "par": 22,
+    "opt": 17,
+    "deathSpikes": 1,
+    "best1DeathFreeze": 23,
+    "best1DeathNoFreeze": 23
+  },
+  {
+    "level": 12,
+    "name": "Last Broadcast",
+    "par": 27,
+    "opt": 21,
+    "deathSpikes": 3,
+    "best1DeathFreeze": 25,
+    "best1DeathNoFreeze": 25
+  }
+]

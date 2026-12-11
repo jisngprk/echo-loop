@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECHO LOOP — outwit your own past</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;background:#070b16;color:#e8f0ff;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+  header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0b1226;border-bottom:1px solid #1e2c52;flex:0 0 auto}
+  header b{font-size:18px;letter-spacing:2px;color:#7df9ff}
+  header b span{color:#ff5d8f}
+  header small{color:#8ea3c8}
+  #hud{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}
+  #hud b{color:#ffd166}
+  button{background:#16224a;color:#e8f0ff;border:1px solid #2c3f73;border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13px}
+  button:hover{background:#22336b;border-color:#7df9ff}
+  button.primary{background:#ff5d8f;border-color:#ff5d8f;color:#fff;font-weight:700}
+  #main{flex:1;position:relative}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,8,20,.82);z-index:5;padding:16px}
+  #card{max-width:640px;width:100%;background:#0b1226;border:1px solid #2c3f73;border-radius:14px;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  #card h1{font-size:30px;letter-spacing:3px;color:#7df9ff;margin-bottom:4px}
+  #card h1 span{color:#ff5d8f}
+  #card h2{font-size:20px;margin-bottom:10px;color:#ffd166}
+  #card p{color:#b9c8e8;line-height:1.65;font-size:14px;margin:8px 0}
+  #card .keys{color:#8ea3c8;font-size:13px;line-height:1.7}
+  #card .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  #levels{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+  #levels button{padding:10px 0;text-align:center}
+  #levels button.locked{opacity:.35;cursor:not-allowed}
+  #toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#16224a;border:1px solid #2c3f73;padding:9px 16px;border-radius:999px;font-size:13px;z-index:6;white-space:nowrap}
+  footer{flex:0 0 auto;padding:7px 16px;font-size:12px;color:#7c8db5;background:#0b1226;border-top:1px solid #1e2c52;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  @media(max-width:640px){#card h1{font-size:24px}#levels{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>
+  <div><b>ECHO<span>LOOP</span></b> <small>· outwit your own past</small></div>
+  <div id="hud">
+    <span>LEVEL <b id="hLevel">1</b></span><span>CORES <b id="hCore">0/0</b></span>
+    <span>MOVES <b id="hMove">0</b></span><span>LOOP <b id="hLoop">1</b></span><span>ECHOES <b id="hEcho">0</b></span><span>❄ FREEZE <b id="hFreeze">2</b></span>
+    <span>KEYS <b id="hKey">0</b></span><span>SCORE <b id="hScore">0</b></span>
+    <button id="btnAmbient">♪ AMBIENT OFF</button>
+    <button id="btnSound">🔊 SOUND ON</button>
+    <button id="btnMenu">MENU</button>
+  </div>
+</header>
+<div id="main">
+  <canvas id="cv"></canvas>
+  <div id="panel"><div id="card"></div></div>
+  <div id="toast" hidden></div>
+</div>
+<footer><span>←↑↓→ / WASD move · CLICK any tile to pathfind · SPACE wait · F freeze echoes · U undo · R restart loop · P pause · ⤳ warp gates teleport</span><span>Desktop mouse + keyboard · no login · plays offline · v2.3</span></footer>
+</div>
+<script>
+"use strict";
+/* ECHO LOOP v2.3 — built 2026-12-11 during OpenGame Game Jam #1.
+   Vanilla JS + Canvas 2D, zero dependencies, zero network calls, zero external assets.
+   Core idea: every time you die / restart a loop, your exact route becomes an
+   Echo ghost that replays it and hunts you. Win by outwitting your own past self.
+   v2.0 (2026-12-11): real-browser playtest fixes (How-to Back button), click-to-pathfind,
+   pause, HUD loop/par, persistent mute, ambient drone, rebalanced pars from BFS optimals.
+   v2.1 (2026-12-11, EVALUATION LOOP): endless generator now BFS-validates every sector
+   and regenerates until solvable (40 tries, open-room fallback); keys absorb one spike
+   hit (+100 pts); death-animation input lock; any non-empty route leaves an Echo.
+   v2.2 (2026-12-11, IMPROVEMENT LOOP 2 — fun/presentation): NEW mechanic FREEZE (F):
+   freeze all echoes for 2 moves, 2 charges per loop attempt (refills on death/restart,
+   costs 1 move, undoable); emoji icons replaced with drawn canvas shapes (key, ghost,
+   padlock); echo trails, pulsing cores/exit, animated menu starfield, freeze sfx.
+   v2.3 (2026-12-11, IMPROVEMENT LOOP 3 — depth/routing): NEW mechanic WARP GATES:
+   paired gates (digits '1'..'3', one pair per endless sector, L9/L11/L12) — stepping
+   on a gate teleports you to its twin for the same move. BFS verification (solvable,
+   findPath) includes warp transitions; Echo replays record post-warp positions so
+   ghosts teleport exactly like you did. L9's exit chamber is sealed except through
+   its gate; L11/L12 gates are long shortcuts across the map. */
+const LEVELS=[
+ {name:"First Signal",par:12,map:["#########","#P..o...#","#.......#","#...o...#","#.......#","#....E..#","#########"]},
+ {name:"Two Doors",par:19,map:["##########","#P..#....#","#...#.o..#","#.o.#....#","#...#..E.#","#........#","##########"]},
+ {name:"Spike Alley",par:16,map:["##########","#P...^...#","#.##.##..#","#..o...o.#","#.##.##..#","#....^..E#","##########"]},
+ {name:"The Key",par:24,map:["##########","#P..k....#","#.####.#.#","#....#...#","#.o..#.o.#","#....#..E#","##########"]},
+ {name:"Crossroads",par:28,map:["###########","#P...#....#","#.o..#.o..#","#....#....#","#.####.####","#..o...^..#","#....#...E#","###########"]},
+ {name:"Locked Garden",par:22,map:["###########","#P..k.....#","#.##.##.#.#","#..o.#..o.#","#.##.#.##.#","#..^.#..^.#","#....#...E#","###########"]},
+ {name:"Echo Chamber",par:22,map:["##########","#P.......#","#.######.#","#.#o..o#.#","#.#.##.#.#","#...o...E#","##########"]},
+ {name:"Spike Maze",par:23,map:["###########","#P..^.....#","#.##.##.#.#","#..o..^..o#","#.##.##.#.#","#..^..o...#","#.##.##...#","#....^...E#","###########"]},
+ {name:"Two Keys",par:27,map:["###########","#P.k...#1.#","#.###.###.#","#...#.1##.#","#.o.#.k#o.#","#...#.###.#","#.^...##E.#","###########"]},
+ {name:"The Gauntlet",par:36,map:["############","#P...^.....#","#.####.###.#","#..o...^..o#","#.##.#####.#","#....^.....#","#.####.##..#","#..o..^...E#","############"]},
+ {name:"Mirror City",par:22,map:["############","#P..#...k..#","#.o.#.###..#","#...#...#.2#","#.###.#.#..#","#..o..#..o.#","#2^.#.#.##.#","#....#....E#","############"]},
+ {name:"Last Broadcast",par:26,map:["############","#P.....k...#","#.##.##.##.#","#..o..^3.o.#","#.####.##..#","#3.^...#..^#","#.o.##.#.o.#","#....#...#E#","############"]},
+];
+// Keys 'k': a key absorbs ONE spike hit (+100 pts on pickup) — a real mechanic, not decoration.
+// The exit opens only when all cores are collected; stepping on it early is blocked with a hint.
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const panel=document.getElementById('panel'),card=document.getElementById('card'),toastEl=document.getElementById('toast');
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener('resize',resize);
+let screen='menu',levelIdx=0,score=0,totalScore=0,unlocked=1,stars={};
+try{const s=JSON.parse(localStorage.getItem('echoloop')||'{}');unlocked=s.unlocked||1;stars=s.stars||{};totalScore=s.score||0;}catch(e){}
+function save(){try{localStorage.setItem('echoloop',JSON.stringify({unlocked,stars,score:totalScore,muted}));}catch(e){}}
+function totalStars(){return Object.values(stars).reduce((a,b)=>a+b,0);}
+// --- audio: tiny WebAudio synth, no files ---
+let AC=null,muted=false,ambientOn=false,ambientNodes=null;
+try{muted=!!JSON.parse(localStorage.getItem('echoloop')||'{}').muted;}catch(e){}
+function beep(f,d,type,g){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),v=AC.createGain();o.type=type||'sine';o.frequency.value=f;v.gain.setValueAtTime(g||.12,AC.currentTime);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+const sfx={move:()=>beep(300+Math.random()*60,.07,'triangle',.08),core:()=>{beep(660,.09,'sine',.12);setTimeout(()=>beep(990,.12,'sine',.12),70);},key:()=>beep(520,.12,'square',.07),warp:()=>{beep(520,.08,'sine',.09);setTimeout(()=>beep(880,.1,'sine',.09),60);},freeze:()=>{beep(880,.14,'sine',.10);setTimeout(()=>beep(1174,.18,'sine',.10),90);setTimeout(()=>beep(1568,.22,'sine',.08),180);},die:()=>beep(140,.3,'sawtooth',.12),win:()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,'sine',.12),i*90));},echo:()=>{beep(220,.15,'sawtooth',.06);setTimeout(()=>beep(165,.2,'sawtooth',.05),120);}};
+function setAmbient(on){ambientOn=on;try{
+  if(on){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const g=AC.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.035,AC.currentTime+2);g.connect(AC.destination);
+    const oscs=[55,82.5,110.3].map(f=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start();return o;});
+    const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.07;lg.gain.value=.015;lfo.connect(lg);lg.connect(g.gain);lfo.start();
+    ambientNodes={g,oscs,lfo};
+  } else if(ambientNodes){const n=ambientNodes;ambientNodes=null;n.g.gain.linearRampToValueAtTime(0,AC.currentTime+.4);setTimeout(()=>{try{n.oscs.forEach(o=>o.stop());n.lfo.stop();n.g.disconnect();}catch(e){}},500);}
+}catch(e){}}
+// --- game state ---
+let grid=[],rows=0,cols=0,player={x:0,y:0},start={x:0,y:0},exit={x:0,y:0};
+let cores=[],coresGot=0,keys=0,moves=0,path=[],echoes=[],history=[],particles=[],shake=0,msg='',msgT=0,attempt=1,endless=false,seed=1,autoWalk=null,dying=false,freezeCharges=2,freezeTurns=0,animT=0,warpedShown=false,warps={};
+function isWarpChar(c){return c>='1'&&c<='3';} // LOOP 3: warp-gate tiles (digits, exactly two per pair)
+function buildWarps(){warps={};for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const c=grid[y][x];if(isWarpChar(c)){(warps[c]=warps[c]||[]).push({x,y});}}}
+function warpDest(x,y){const c=tile(x,y);if(!isWarpChar(c))return null;const p=warps[c];if(!p||p.length!==2)return null;return (p[0].x===x&&p[0].y===y)?p[1]:p[0];}
+function stopAuto(){if(autoWalk){clearInterval(autoWalk);autoWalk=null;}}
+function findPath(tx,ty){ // BFS avoiding walls + spikes, WITH warp transitions (LOOP 3).
+  // Returns the tiles to step onto (pre-warp); auto-walk executes them and tryMove
+  // performs the teleport, so a step onto a gate is one entry in the returned list.
+  const prev=new Map(),seen=new Set([player.x+','+player.y]),q=[[player.x,player.y]];
+  let goal=null;
+  while(q.length){const [x,y]=q.shift();
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const sx=x+dx,sy=y+dy,t=tile(sx,sy);
+      if(t==='#'||t==='^')continue;
+      let rx=sx,ry=sy;const d=warpDest(sx,sy);if(d){rx=d.x;ry=d.y;}
+      const rk=rx+','+ry,isGoal=(sx===tx&&sy===ty)||(rx===tx&&ry===ty);
+      if(seen.has(rk)&&!isGoal)continue;
+      if(!seen.has(rk)){seen.add(rk);q.push([rx,ry]);}
+      prev.set(rk,{from:[x,y],step:[sx,sy]});
+      if(isGoal){goal=rk;q.length=0;break;}
+    }}
+  if(!goal)return null;
+  const steps=[];let cur=goal;
+  while(prev.has(cur)){const e=prev.get(cur);steps.unshift(e.step);cur=e.from[0]+','+e.from[1];}
+  return steps;
+}
+function startAutoWalk(steps){stopAuto();let i=0;autoWalk=setInterval(()=>{if(screen!=='play'||i>=steps.length){stopAuto();return;}const [tx,ty]=steps[i++];tryMove(tx-player.x,ty-player.y);},110);}
+function showPause(){if(screen!=='play')return;stopAuto();screen='pause';panel.style.display='flex';
+  card.innerHTML='<h2>❚❚ PAUSED</h2><p>Level '+(endless?'∞ '+(levelIdx+1):(levelIdx+1))+' · Moves '+moves+' · Loop '+attempt+' · '+echoes.length+' echo'+(echoes.length===1?'':'es')+' hunting you.</p><p class="keys">Your echoes wait where they are. Resume when ready — or restart the loop (your route so far becomes an Echo).</p><div class="row"><button class="primary" id="bResume">▶ Resume</button><button id="bRestart">↻ Restart loop</button><button id="bQuit">Level select</button></div>';
+  document.getElementById('bResume').onclick=()=>{panel.style.display='none';screen='play';};
+  document.getElementById('bRestart').onclick=()=>{panel.style.display='none';screen='play';const ev=new KeyboardEvent('keydown',{key:'r'});document.dispatchEvent(ev);};
+  document.getElementById('bQuit').onclick=()=>showMenu();
+}
+function loadLevel(i,endlessMode){
+  endless=!!endlessMode;levelIdx=i;stopAuto();
+  let map;
+  if(endless){map=genLevelSafe(9+Math.min(3,Math.floor(i/3)),7+Math.min(2,Math.floor(i/4)));}
+  else map=LEVELS[i].map;
+  rows=map.length;cols=map[0].length;grid=[];cores=[];echoes=[];path=[];history=[];moves=0;coresGot=0;keys=0;attempt=1;freezeCharges=2;freezeTurns=0;
+  map.forEach((row,y)=>{grid.push(row.split(''));row.split('').forEach((c,x)=>{
+    if(c==='P'){start={x,y};player={x,y};grid[y][x]='.';}
+    if(c==='E'){exit={x,y};grid[y][x]='.';}
+    if(c==='o'){cores.push({x,y,got:false});grid[y][x]='.';}
+    if(c==='k'){grid[y][x]='k';}
+  });});
+  buildWarps();warpedShown=false;
+  screen='play';panel.style.display='none';updateHUD();toast(endless?('ENDLESS · SECTOR '+(i+1)):(LEVELS[i].name+' · par '+LEVELS[i].par));
+}
+function genLevelRaw(w,h){ // seeded procedural level: open room + scattered walls/spikes (NOT guaranteed solvable on its own)
+  seed=(seed*1103515245+12345)%2147483648;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  const g=Array.from({length:h},()=>Array(w).fill('.'));
+  for(let x=0;x<w;x++){g[0][x]='#';g[h-1][x]='#';} for(let y=0;y<h;y++){g[y][0]='#';g[y][w-1]='#';}
+  for(let i=0;i<w*h/7;i++){const x=1+Math.floor(rnd()*(w-2)),y=1+Math.floor(rnd()*(h-2));if(!(x<3&&y<3)&&!(x>w-4&&y>h-4))g[y][x]='#';}
+  for(let i=0;i<w*h/9;i++){const x=1+Math.floor(rnd()*(w-2)),y=1+Math.floor(rnd()*(h-2));if(g[y][x]==='.')g[y][x]='^';}
+  g[1][1]='P';g[h-2][w-2]='E';
+  for(let i=0;i<3;i++){let x,y;do{x=1+Math.floor(rnd()*(w-2));y=1+Math.floor(rnd()*(h-2));}while(g[y][x]!=='.');g[y][x]='o';}
+  // LOOP 3: one warp pair ('1') on two random open floor tiles — solvable() validates
+  // the result including mandatory teleport transitions.
+  let w1=[-1,-1],w2=[-1,-1],tries=0;
+  do{w1=[1+Math.floor(rnd()*(w-2)),1+Math.floor(rnd()*(h-2))];w2=[1+Math.floor(rnd()*(w-2)),1+Math.floor(rnd()*(h-2))];tries++;}
+  while(tries<50&&((g[w1[1]][w1[0]]!=='.')||(g[w2[1]][w2[0]]!=='.')||(w1[0]===w2[0]&&w1[1]===w2[1])));
+  if(g[w1[1]][w1[0]]==='.'&&g[w2[1]][w2[0]]==='.'){g[w1[1]][w1[0]]='1';g[w2[1]][w2[0]]='1';}
+  return g.map(r=>r.join(''));
+}
+function solvable(map){ // state-space BFS: can the player collect every core then reach the exit without ever stepping on a spike?
+  const R=map.length,C=map[0].length;let sx=0,sy=0,ex=0,ey=0;const cores=[];
+  map.forEach((row,y)=>{[...row].forEach((c,x)=>{if(c==='P'){sx=x;sy=y;}if(c==='E'){ex=x;ey=y;}if(c==='o')cores.push([x,y]);});});
+  // LOOP 3: warp pairs from the map itself (digits '1'..'3', two tiles each).
+  // Stepping onto a gate resolves to its twin; validate the resulting routes.
+  const pairs={};
+  map.forEach((row,y)=>{[...row].forEach((c,x)=>{if(c>='1'&&c<='3'){(pairs[c]=pairs[c]||[]).push([x,y]);}});});
+  const ci={};cores.forEach((p,i)=>{ci[p[0]+','+p[1]]=i;});
+  const full=(1<<cores.length)-1;
+  const q=[[sx,sy,0]],seen=new Set([sx+','+sy+',0']);
+  while(q.length){const cur=q.shift(),x=cur[0],y=cur[1],m=cur[2];
+    if(x===ex&&y===ey&&m===full)return true;
+    const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    for(let d=0;d<4;d++){let nx=x+dirs[d][0],ny=y+dirs[d][1];
+      if(nx<0||ny<0||nx>=C||ny>=R)continue;let t=map[ny][nx];
+      if(t==='#'||t==='^')continue;
+      if(t>='1'&&t<='3'){const pr=pairs[t];if(pr&&pr.length===2){const o=(pr[0][0]===nx&&pr[0][1]===ny)?pr[1]:pr[0];nx=o[0];ny=o[1];t=map[ny][nx];}}
+      if(t==='E'&&m!==full)continue;
+      let nm=m;if(ci[nx+','+ny]!==undefined)nm=m|(1<<ci[nx+','+ny]);
+      const k=nx+','+ny+','+nm;if(seen.has(k))continue;seen.add(k);q.push([nx,ny,nm]);}}
+  return false;
+}
+function genLevelSafe(w,h){ // EVALUATION LOOP fix (v2.1): validate with BFS, regenerate if unwinnable.
+  for(let a=0;a<40;a++){const m=genLevelRaw(w,h);if(solvable(m))return m;} // cap 40 attempts
+  // fallback (after 40 failed attempts): guaranteed-solvable open room, no interior walls/spikes
+  const g=Array.from({length:h},()=>Array(w).fill('.'));
+  for(let x=0;x<w;x++){g[0][x]='#';g[h-1][x]='#';} for(let y=0;y<h;y++){g[y][0]='#';g[y][w-1]='#';}
+  g[1][1]='P';g[h-2][w-2]='E';
+  g[1][w-2]='o';g[h-2][1]='o';g[Math.floor(h/2)][Math.floor(w/2)]='o';
+  return g.map(r=>r.join(''));
+}
+function tile(x,y){return (x<0||y<0||x>=cols||y>=rows)?'#':grid[y][x];}
+function updateHUD(){document.getElementById('hKey').textContent=keys;document.getElementById('hLevel').textContent=endless?('∞ '+(levelIdx+1)):(levelIdx+1);document.getElementById('hCore').textContent=coresGot+'/'+cores.length;document.getElementById('hMove').textContent=moves+'/'+(endless?20:LEVELS[levelIdx].par);document.getElementById('hLoop').textContent=attempt;document.getElementById('hEcho').textContent=echoes.length;document.getElementById('hFreeze').textContent=freezeCharges+(freezeTurns>0?' ❄'+freezeTurns:'');document.getElementById('hScore').textContent=totalScore+score;}
+function toast(t){toastEl.textContent=t;toastEl.hidden=false;clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.hidden=true,2600);}
+function snapshot(){return JSON.stringify({player,coresGot,keys,moves,path: path.slice(),echoes:echoes.map(e=>({...e,path:e.path.slice()})),cores:cores.map(c=>({...c})),freezeCharges,freezeTurns});}
+function restore(s){const o=JSON.parse(s);player=o.player;coresGot=o.coresGot;keys=o.keys;moves=o.moves;path=o.path;echoes=o.echoes;cores=o.cores;freezeCharges=o.freezeCharges!==undefined?o.freezeCharges:2;freezeTurns=o.freezeTurns||0;}
+function burst(x,y,col,n){for(let i=0;i<(n||14);i++)particles.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:1,col});}
+function advanceEchoes(){ // echoes advance one step along their recorded route (after a 3-move grace); frozen echoes stay put and the timer ticks down
+  if(freezeTurns>0){freezeTurns--;return;}
+  echoes.forEach(e=>{if(moves>e.born+3&&e.i<e.path.length){e.i++;const p=e.path[Math.min(e.i-1,e.path.length-1)];if(p){e.x=p.x;e.y=p.y;}}});
+}
+function doFreeze(){ // LOOP 2 mechanic: freeze all echoes for 2 moves. 2 charges per loop attempt, costs 1 move, undoable (snapshot first)
+  if(screen!=='play'||dying)return;
+  if(echoes.length===0){toast('No echoes to freeze — survive a death first');return;}
+  if(freezeTurns>0){toast('Echoes already frozen ('+freezeTurns+' moves left)');return;}
+  if(freezeCharges<=0){toast('No freeze charges left — die or restart the loop to refill');beep(120,.08,'square',.06);return;}
+  history.push(snapshot()); if(history.length>200)history.shift();
+  path.push({x:player.x,y:player.y});moves++;freezeCharges--;freezeTurns=2;
+  echoes.forEach(e=>burst(e.x,e.y,'#aee9ff',8));
+  sfx.freeze();toast('❄ FREEZE — echoes frozen for 2 moves ('+freezeCharges+' charges left)');updateHUD();
+}
+function tryMove(dx,dy){
+  if(screen!=='play'||dying)return;
+  let nx=player.x+dx,ny=player.y+dy,t=tile(nx,ny);
+  if(t==='#'){beep(120,.05,'square',.05);return;}
+  history.push(snapshot()); if(history.length>200)history.shift();
+  // LOOP 3: stepping onto a warp gate teleports you to its twin (same move, same cost).
+  // The path records the POST-warp position, so an Echo replaying this route teleports
+  // exactly like you did. The gate tile itself never holds a core/key/spike.
+  let warped=false;
+  if(isWarpChar(t)){const d=warpDest(nx,ny);if(d){nx=d.x;ny=d.y;t=tile(nx,ny);warped=true;}}
+  path.push({x:nx,y:ny});player={x:nx,y:ny};moves++;sfx.move();
+  if(warped){sfx.warp();burst(nx,ny,'#b388ff',10);if(!warpedShown){warpedShown=true;toast('⤳ WARP! Paired gates teleport you — step on a gate to jump to its twin');}}
+  if(t==='k'){keys++;score+=100;grid[ny][nx]='.';sfx.key();toast('KEY +100 — it will absorb one spike hit');burst(nx,ny,'#ffd166');}
+  const core=cores.find(c=>!c.got&&c.x===nx&&c.y===ny);
+  if(core){core.got=true;coresGot++;sfx.core();burst(nx,ny,'#7df9ff');}
+  if(t==='^'){
+    if(keys>0){keys--;burst(nx,ny,'#ffd166',20);shake=6;toast('KEY absorbed the spike! '+keys+' left');updateHUD();return;}
+    return die('Spikes. Your route becomes an Echo.');
+  }
+  // echoes advance one step along their recorded route (after a 3-move grace)
+  advanceEchoes();
+  // LOOP 2 fix: an echo is dormant (harmless) during its 3-move fade-in — it spawns
+  // on the player's start tile, so stepping back onto spawn must not kill instantly.
+  const caught=echoes.find(e=>moves>e.born+3&&e.x===player.x&&e.y===player.y);
+  if(caught){sfx.echo();return die('Caught by your own Echo. It learned your route.');}
+  if(player.x===exit.x&&player.y===exit.y){
+    if(coresGot<cores.length){toast('Exit locked — collect all cores first ('+coresGot+'/'+cores.length+')');}
+    else return winLevel();
+  }
+  updateHUD();
+}
+function die(reason){
+  stopAuto();dying=true;sfx.die();burst(player.x,player.y,'#ff5d8f',26);shake=10;
+  // your route becomes a new Echo (max 2; oldest replaced) — any non-empty route leaves a ghost
+  if(path.length>0){echoes.push({path:path.slice(),i:0,x:start.x,y:start.y,born:moves});if(echoes.length>2)echoes.shift();sfx.echo();}
+  score=Math.max(0,score-50);
+  setTimeout(()=>{dying=false;if(screen!=='play')return;player={...start};cores.forEach(c=>c.got=false);coresGot=0;keys=0;path=[];history=[];attempt++;freezeCharges=2;freezeTurns=0;toast(reason+' — LOOP '+attempt+' · '+echoes.length+' echo'+(echoes.length===1?'':'es')+' hunting you');updateHUD();},650);
+}
+function winLevel(){
+  sfx.win();
+  const par=endless?20:LEVELS[levelIdx].par;
+  const gained=1000+cores.length*200+Math.max(0,(par-moves))*25+(attempt===1?300:0);
+  score+=gained;totalScore+=score;score=0;
+  const st=moves<=par?3:(moves<=par+6?2:1);
+  if(!endless){stars[levelIdx]=Math.max(stars[levelIdx]||0,st);unlocked=Math.max(unlocked,Math.min(LEVELS.length,levelIdx+2));save();}
+  burst(exit.x,exit.y,'#ffd166',30);
+  const last=!endless&&levelIdx===LEVELS.length-1;
+  setTimeout(()=>{showCard(last?'★ ALL SIGNALS RESTORED':'✓ LEVEL CLEAR',
+    '<p>'+(endless?'Sector '+(levelIdx+1)+' cleared.':'<b>'+LEVELS[levelIdx].name+'</b> cleared.')+'<br>Moves <b>'+moves+'</b> (par '+par+') · Attempt '+attempt+' · +'+gained+' pts · '+(endless?'':'★'.repeat(st))+'</p>'+
+    '<p style="color:#8ea3c8">Total score: <b style="color:#ffd166">'+totalScore+'</b> · Stars: <b style="color:#ffd166">'+totalStars()+'/36</b> · Your echoes are gone — for now.</p>',
+    [{t:last?'↺ Play again':'▶ Next level',fn:()=>{if(endless)loadLevel(levelIdx+1,true);else if(!last)loadLevel(levelIdx+1);else showMenu();}},
+     {t:'Level select',fn:showMenu()},{t:endless?'Endless again':'↻ Replay',fn:()=>loadLevel(levelIdx,endless)}]);
+  },500);
+  screen='over';updateHUD();
+}
+function showCard(title,html,btns){
+  screen='card';panel.style.display='flex';
+  card.innerHTML='<h2>'+title+'</h2>'+html+'<div class="row"></div>';
+  const row=card.querySelector('.row');
+  btns.forEach((b,i)=>{const el=document.createElement('button');el.textContent=b.t;if(i===0)el.className='primary';el.onclick=()=>{beep(440,.06,'sine',.08);b.fn();};row.appendChild(el);});
+}
+function showMenu(){
+  screen='menu';panel.style.display='flex';score=0;stopAuto();updateHUD();
+  let lv='';for(let i=0;i<LEVELS.length;i++){const lk=i>=unlocked;lv+='<button class="'+(lk?'locked':'')+'" data-i="'+i+'">'+(i+1)+(stars[i]?' ★'.repeat(stars[i]):'')+(lk?' ✕':'')+'</button>';}
+  card.innerHTML='<h1>ECHO<span>LOOP</span></h1><p><b>Every death leaves a ghost.</b> Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.</p><p class="keys">A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. Warp gates (⤳) teleport you between paired gates — some cores and exits are only reachable through them. No account, no download, no server — it runs entirely in your browser.</p><div class="row"><button class="primary" id="bPlay">▶ PLAY — LEVEL '+(Math.min(unlocked,LEVELS.length))+'</button><button id="bEnd">∞ ENDLESS MODE</button><button id="bHow">? HOW TO PLAY</button></div><div id="levels">'+lv+'</div><p class="keys">Best score: <b style="color:#ffd166">'+totalScore+'</b> · Stars: <b style="color:#ffd166">'+totalStars()+'/36</b> · Levels unlocked: '+unlocked+'/12 · Built for OpenGame Game Jam #1</p>';
+  document.getElementById('bPlay').onclick=()=>loadLevel(Math.min(unlocked-1,LEVELS.length-1));
+  document.getElementById('bEnd').onclick=()=>loadLevel(0,true);
+  document.getElementById('bHow').onclick=()=>showCard('? HOW TO PLAY','<p>◆ <b>Goal:</b> collect all ◆ cores, then reach the ▲ exit.</p><p>ECHO <b>Echoes:</b> die (spikes ▲ or an Echo touch) and your whole route becomes a ghost that replays it. It fades in for 3 moves — harmless while faded, so stepping back onto your start is safe — then it hunts you. Two echoes max.</p><p>⤳ <b>Warp gates:</b> step on a numbered gate to teleport instantly to its twin — same move, same cost. Gates are two-way: step on the twin to jump back. Matching numbers and colors belong together. Some cores and exits are only reachable through a gate, and your Echoes teleport exactly like you do.</p><p>❄ <b>Freeze (F):</b> freeze all echoes for 2 moves. 2 charges per attempt — refills when you die or restart. Costs 1 move, and U undoes a freeze (charge refunded).</p><p>KEY <b>Keys</b> absorb one spike hit each (+100 pts) — grab them before risky crossings. <b>U</b> undoes a move (echoes step back too). <b>R</b> restarts the loop — and creates an Echo from your route so far.</p><p>CLICK <b>Click any tile</b> to auto-walk there — pathfinding steers around spikes. <b>P</b> pauses the game.</p><p>★ At or under par = 3 stars. First-try clears pay +300.</p>',[{t:'← Back',fn:showMenu}]);
+  card.querySelectorAll('#levels button:not(.locked)').forEach(b=>b.onclick=()=>loadLevel(+b.dataset.i));
+}
+document.addEventListener('keydown',e=>{
+  if(screen==='menu'&&(e.key==='Enter'||e.key===' ')){loadLevel(0);return;}
+  if(screen==='pause'&&(e.key.toLowerCase()==='p'||e.key==='Escape'||e.key==='Enter')){e.preventDefault();panel.style.display='none';screen='play';return;}
+  if(screen!=='play'||dying)return;
+  const k=e.key.toLowerCase();
+  if(k==='p'||k==='escape'){e.preventDefault();showPause();return;}
+  stopAuto();
+  if(k==='arrowup'||k==='w'){e.preventDefault();tryMove(0,-1);}
+  else if(k==='arrowdown'||k==='s'){e.preventDefault();tryMove(0,1);}
+  else if(k==='arrowleft'||k==='a'){e.preventDefault();tryMove(-1,0);}
+  else if(k==='arrowright'||k==='d'){e.preventDefault();tryMove(1,0);}
+  else if(k===' '){e.preventDefault();history.push(snapshot());path.push({x:player.x,y:player.y});moves++;advanceEchoes();if(echoes.find(en=>moves>en.born+3&&en.x===player.x&&en.y===player.y))die('Your Echo waited for you.');updateHUD();}
+  else if(k==='f'){e.preventDefault();doFreeze();}
+  else if(k==='u'){if(history.length){restore(history.pop());updateHUD();beep(300,.06,'triangle',.07);}}
+  else if(k==='r'){if(path.length>0){echoes.push({path:path.slice(),i:0,x:start.x,y:start.y,born:moves});if(echoes.length>2)echoes.shift();}player={...start};cores.forEach(c=>c.got=false);coresGot=0;path=[];history=[];attempt++;freezeCharges=2;freezeTurns=0;toast('Loop restarted — your route is now an Echo');updateHUD();}
+});
+cv.addEventListener('click',e=>{
+  if(screen!=='play')return;
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  const ts=Math.min((W-40)/cols,(H-40)/rows),ox=(W-ts*cols)/2,oy=(H-ts*rows)/2;
+  const gx=Math.floor((mx-ox)/ts),gy=Math.floor((my-oy)/ts);
+  if(gx<0||gy<0||gx>=cols||gy>=rows)return;
+  const dx=gx-player.x,dy=gy-player.y;
+  if(Math.abs(dx)+Math.abs(dy)===1)tryMove(dx,dy);
+  else if(dx===0&&dy===0){/* wait on self-click: same as space */const ev=new KeyboardEvent('keydown',{key:' '});document.dispatchEvent(ev);}
+  else{const steps=findPath(gx,gy);
+    if(steps&&steps.length)startAutoWalk(steps);
+    else toast(tile(gx,gy)==='#'?'That is a wall.':(tile(gx,gy)==='^'?'Spikes — no safe path there.':'No safe path — spikes block the way.'));}
+});
+document.getElementById('btnMenu').onclick=()=>showMenu();
+document.getElementById('btnSound').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇 MUTED':'🔊 SOUND ON';save();};
+document.getElementById('btnSound').textContent=muted?'🔇 MUTED':'🔊 SOUND ON';
+document.getElementById('btnAmbient').onclick=e=>{setAmbient(!ambientOn);e.target.textContent=ambientOn?'♪ AMBIENT ON':'♪ AMBIENT OFF';};
+// --- render ---
+function draw(){
+  requestAnimationFrame(draw);animT++;
+  ctx.clearRect(0,0,W,H);
+  if(screen==='menu'||screen==='card'){drawBG();return;}
+  const ts=Math.min((W-40)/cols,(H-40)/rows),ox=(W-ts*cols)/2,oy=(H-ts*rows)/2;
+  ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.5)shake=0;}
+  // board
+  ctx.fillStyle='#0b1226';roundRect(ox-10,oy-10,ts*cols+20,ts*rows+20,12);ctx.fill();
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const px=ox+x*ts,py=oy+y*ts,t=tile(x,y);
+    if(t==='#'){ctx.fillStyle='#1b2748';roundRect(px+1,py+1,ts-2,ts-2,5);ctx.fill();ctx.fillStyle='#26355f';ctx.fillRect(px+4,py+4,ts-8,3);}
+    else{ctx.fillStyle=(x+y)%2?'#0e1730':'#0d1529';ctx.fillRect(px+1,py+1,ts-2,ts-2);
+      if(t==='^'){ctx.fillStyle='#ff5d8f';ctx.beginPath();ctx.moveTo(px+ts*.2,py+ts*.8);ctx.lineTo(px+ts*.5,py+ts*.25);ctx.lineTo(px+ts*.8,py+ts*.8);ctx.closePath();ctx.fill();}
+      if(t==='k'){ // drawn key (LOOP 2: no emoji icons) — bow, stem, teeth
+        ctx.strokeStyle='#ffd166';ctx.fillStyle='#ffd166';ctx.lineWidth=Math.max(2,ts*.07);
+        ctx.beginPath();ctx.arc(px+ts*.32,py+ts*.42,ts*.13,0,7);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(px+ts*.42,py+ts*.5);ctx.lineTo(px+ts*.78,py+ts*.5);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(px+ts*.68,py+ts*.5);ctx.lineTo(px+ts*.68,py+ts*.68);ctx.moveTo(px+ts*.78,py+ts*.5);ctx.lineTo(px+ts*.78,py+ts*.62);ctx.stroke();}
+      if(isWarpChar(t)){ // LOOP 3: warp gate — two counter-rotating arcs + pair digit, color per pair
+        const col=t==='1'?'#b388ff':t==='2'?'#37e08b':'#ff9f43';
+        ctx.strokeStyle=col;ctx.lineWidth=Math.max(2,ts*.07);
+        ctx.beginPath();ctx.arc(px+ts/2,py+ts/2,ts*.34,animT/20,animT/20+Math.PI*1.5);ctx.stroke();
+        ctx.beginPath();ctx.arc(px+ts/2,py+ts/2,ts*.2,-animT/16,-animT/16+Math.PI*1.5);ctx.stroke();
+        ctx.fillStyle=col;ctx.font='bold '+(ts*.34)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,px+ts/2,py+ts/2);}
+    }
+  }
+  // exit (drawn padlock while locked, LOOP 2: no emoji)
+  const ex=ox+exit.x*ts,ey=oy+exit.y*ts,open=coresGot===cores.length;
+  ctx.fillStyle=open?'#37e08b':'#3a4a75';roundRect(ex+3,ey+3,ts-6,ts-6,8);ctx.fill();
+  if(open){ctx.fillStyle='#070b16';ctx.font='bold '+(ts*.42)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('▲',ex+ts/2,ey+ts/2);
+    ctx.strokeStyle='rgba(55,224,139,'+(0.35+0.3*Math.sin(animT/14))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(ex+ts/2,ey+ts/2,ts*.62,0,7);ctx.stroke();}
+  else{ctx.strokeStyle='#ffd166';ctx.lineWidth=Math.max(2,ts*.06);ctx.beginPath();ctx.arc(ex+ts/2,ey+ts*.42,ts*.14,Math.PI,0);ctx.stroke();ctx.fillStyle='#ffd166';ctx.fillRect(ex+ts*.3,ey+ts*.42,ts*.4,ts*.3);}
+  // cores (pulse)
+  cores.forEach(c=>{if(c.got)return;const px=ox+c.x*ts+ts/2,py=oy+c.y*ts+ts/2;const pu=1+0.18*Math.sin(animT/12+c.x+c.y);ctx.fillStyle='#7df9ff';ctx.save();ctx.translate(px,py);ctx.rotate(Math.PI/4);ctx.fillRect(-ts*.2*pu,-ts*.2*pu,ts*.4*pu,ts*.4*pu);ctx.restore();});
+  // path trail
+  ctx.strokeStyle='rgba(125,249,255,.35)';ctx.lineWidth=3;ctx.beginPath();
+  path.forEach((p,i)=>{const px=ox+p.x*ts+ts/2,py=oy+p.y*ts+ts/2;i?ctx.lineTo(px,py):ctx.moveTo(ox+start.x*ts+ts/2,oy+start.y*ts+ts/2);});ctx.stroke();
+  // echoes (drawn ghost + fading trail of its last steps; icy blue + snowflake spokes while frozen)
+  echoes.forEach(e=>{
+    for(let j=Math.max(0,e.i-4);j<e.i-1;j++){const tp=e.path[j];if(!tp)continue;const a=0.10+0.08*(j-Math.max(0,e.i-4));ctx.fillStyle='rgba(255,93,143,'+a+')';ctx.beginPath();ctx.arc(ox+tp.x*ts+ts/2,oy+tp.y*ts+ts/2,ts*.22,0,7);ctx.fill();}
+    const px=ox+e.x*ts+ts/2,py=oy+e.y*ts+ts/2,frozen=freezeTurns>0,dormant=moves<=e.born+3;
+    ctx.globalAlpha=dormant?0.45:1; // dormant echo is faded: harmless while fading in
+    ctx.fillStyle=frozen?'#aee9ff':'rgba(255,93,143,.9)';
+    ctx.beginPath();ctx.arc(px,py-ts*.05,ts*.3,Math.PI,0);ctx.lineTo(px+ts*.3,py+ts*.28);ctx.lineTo(px+ts*.15,py+ts*.16);ctx.lineTo(px,py+ts*.28);ctx.lineTo(px-ts*.15,py+ts*.16);ctx.lineTo(px-ts*.3,py+ts*.28);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#070b16';ctx.beginPath();ctx.arc(px-ts*.11,py-ts*.1,ts*.06,0,7);ctx.arc(px+ts*.11,py-ts*.1,ts*.06,0,7);ctx.fill();
+    if(frozen){ctx.strokeStyle='#fff';ctx.lineWidth=2;for(let a=0;a<3;a++){const an=a*Math.PI/3;ctx.beginPath();ctx.moveTo(px-Math.cos(an)*ts*.42,py-Math.sin(an)*ts*.42);ctx.lineTo(px+Math.cos(an)*ts*.42,py+Math.sin(an)*ts*.42);ctx.stroke();}}
+    ctx.globalAlpha=1;
+  });
+  // player
+  const px=ox+player.x*ts+ts/2,py=oy+player.y*ts+ts/2;
+  ctx.fillStyle='#7df9ff';ctx.beginPath();ctx.arc(px,py,ts*.34,0,7);ctx.fill();
+  ctx.fillStyle='#070b16';ctx.beginPath();ctx.arc(px-ts*.11,py-ts*.08,ts*.07,0,7);ctx.arc(px+ts*.11,py-ts*.08,ts*.07,0,7);ctx.fill();
+  // particles
+  particles=particles.filter(p=>p.l>0);
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=.03;ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.col;ctx.fillRect(ox+p.x*ts+ts/2-2,oy+p.y*ts+ts/2-2,4,4);});
+  ctx.globalAlpha=1;ctx.restore();
+  if(msgT>0){msgT--;}
+}
+function drawBG(){ctx.fillStyle='#070b16';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(125,249,255,.07)';ctx.lineWidth=1;for(let x=0;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  // drifting starfield (LOOP 2): deterministic pseudo-random stars, slow vertical drift + twinkle
+  for(let i=0;i<48;i++){const sx=((i*173)%997)/997*W,sy=(((i*311)%997)/997*H+animT*0.15*(1+(i%3)*0.4))%H;const tw=0.25+0.45*Math.abs(Math.sin(animT/40+i));ctx.fillStyle='rgba(125,249,255,'+tw.toFixed(2)+')';ctx.fillRect(sx,sy,i%7===0?3:2,i%7===0?3:2);}}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+resize();showMenu();draw();
+</script>
+</body>
+</html>

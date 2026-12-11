@@ -1,0 +1,150 @@
+{
+  "loadMs": 3288,
+  "results": [
+    {
+      "name": "Page loads, no console/page errors",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "No failed requests",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "Load < 10s / first frame fast",
+      "ok": true,
+      "detail": "3288ms"
+    },
+    {
+      "name": "Menu visible",
+      "ok": true,
+      "detail": "ECHOLOOP"
+    },
+    {
+      "name": "PLAY starts Level 1, panel hidden",
+      "ok": true,
+      "detail": "{\"level\":\"1\",\"cores\":\"0/2\",\"moves\":\"0/12\",\"echoes\":\"0\",\"score\":\"0\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. No account, no download, no server — it runs entirely in your browser.▶ PLAY — LEVEL 1∞ ENDLESS MODE? HOW TO PLAY12 🔒3 🔒4 🔒5 🔒6 🔒7 🔒8 🔒9 🔒10 🔒11 🔒12 🔒Best score: 0 · Stars: 0/36 · Levels unlocked: 1/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "name": "BFS path to [[4,1]] exists",
+      "ok": true,
+      "detail": "len 3"
+    },
+    {
+      "name": "BFS path to [[4,3]] exists",
+      "ok": true,
+      "detail": "len 2"
+    },
+    {
+      "name": "BFS path to [[5,5]] exists",
+      "ok": true,
+      "detail": "len 3"
+    },
+    {
+      "name": "Level 1 cleared via keyboard (win card)",
+      "ok": true,
+      "detail": "✓ LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) · Attempt 1 · +1800 pts · ★★★Total score: 1800 ·  | HUD {\"level\":\"1\",\"cores\":\"2/2\",\"moves\":\"8/12\",\"echoes\":\"0\",\"score\":\"1800\",\"panel\":\"flex\",\"card\":\"✓ LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) · Attempt 1 · +1800 pts · ★★★Total score: 1800 · Stars: 3/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay\"}"
+    },
+    {
+      "name": "Next level -> Level 2",
+      "ok": true,
+      "detail": "{\"level\":\"2\",\"cores\":\"0/2\",\"moves\":\"0/19\",\"echoes\":\"0\",\"score\":\"1800\",\"panel\":\"none\",\"card\":\"✓ LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) · Attempt 1 · +1800 pts · ★★★Total score: 1800 · Stars: 3/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay\"}"
+    },
+    {
+      "name": "R restart creates 1 Echo (HUD echoes=1)",
+      "ok": true,
+      "detail": "{\"level\":\"2\",\"cores\":\"0/2\",\"moves\":\"3/19\",\"echoes\":\"1\",\"score\":\"1800\",\"panel\":\"none\",\"card\":\"✓ LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) · Attempt 1 · +1800 pts · ★★★Total score: 1800 · Stars: 3/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay\"}"
+    },
+    {
+      "name": "Undo (U) reverts a move",
+      "ok": true,
+      "detail": "before 3 after 4 undo 3"
+    },
+    {
+      "name": "Space wait increments moves, no crash",
+      "ok": true,
+      "detail": "{\"level\":\"2\",\"cores\":\"0/2\",\"moves\":\"4/19\",\"echoes\":\"2\",\"score\":\"1800\",\"panel\":\"none\",\"card\":\"✓ LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) · Attempt 1 · +1800 pts · ★★★Total score: 1800 · Stars: 3/36 · Your echoes are gone — for now.▶ Next levelLevel select↻ Replay\"}"
+    },
+    {
+      "name": "MENU returns to level select, L2 unlocked",
+      "ok": true,
+      "detail": "ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes"
+    },
+    {
+      "name": "Sound toggle flips label",
+      "ok": true,
+      "detail": "🔊 SOUND ON -> 🔇 MUTED"
+    },
+    {
+      "name": "HOW TO PLAY card shows echo rules",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Endless mode starts (∞ sector)",
+      "ok": true,
+      "detail": "{\"level\":\"∞ 1\",\"cores\":\"0/3\",\"moves\":\"0/20\",\"echoes\":\"0\",\"score\":\"1800\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. No account, no download, no server — it runs entirely in your browser.▶ PLAY — LEVEL 2∞ ENDLESS MODE? HOW TO PLAY1 ★ ★ ★23 🔒4 🔒5 🔒6 🔒7 🔒8 🔒9 🔒10 🔒11 🔒12 🔒Best score: 1800 · Stars: 3/36 · Levels unlocked: 2/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "name": "Resize 1366x768 canvas fills viewport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Resize 1024x640 canvas fills viewport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Resize 1920x1080 canvas fills viewport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Wall bump blocked (moves unchanged)",
+      "ok": true,
+      "detail": "0 -> 0"
+    },
+    {
+      "name": "Progress saved to localStorage",
+      "ok": true,
+      "detail": "{\"unlocked\":2,\"stars\":{\"0\":3},\"score\":1800,\"muted\":false}"
+    },
+    {
+      "name": "Progress persists after reload",
+      "ok": true,
+      "detail": "{\"unlocked\":2,\"stars\":{\"0\":3},\"score\":1800,\"muted\":false}"
+    },
+    {
+      "name": "v2 Back button returns to menu (v1 crash fixed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 HUD shows MOVES as moves/par",
+      "ok": true,
+      "detail": "{\"level\":\"1\",\"cores\":\"0/2\",\"moves\":\"0/12\",\"echoes\":\"0\",\"score\":\"1800\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. No account, no download, no server — it runs entirely in your browser.▶ PLAY — LEVEL 2∞ ENDLESS MODE? HOW TO PLAY1 ★ ★ ★23 🔒4 🔒5 🔒6 🔒7 🔒8 🔒9 🔒10 🔒11 🔒12 🔒Best score: 1800 · Stars: 3/36 · Levels unlocked: 2/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "name": "v2 Click far tile auto-walks & collects core",
+      "ok": true,
+      "detail": "{\"level\":\"1\",\"cores\":\"1/2\",\"moves\":\"3/12\",\"echoes\":\"0\",\"score\":\"1800\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. No account, no download, no server — it runs entirely in your browser.▶ PLAY — LEVEL 2∞ ENDLESS MODE? HOW TO PLAY1 ★ ★ ★23 🔒4 🔒5 🔒6 🔒7 🔒8 🔒9 🔒10 🔒11 🔒12 🔒Best score: 1800 · Stars: 3/36 · Levels unlocked: 2/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "name": "v2 Pause (P) shows overlay, P resumes",
+      "ok": true,
+      "detail": "paused=true resumed=true"
+    },
+    {
+      "name": "v2 Ambient toggle flips label",
+      "ok": true,
+      "detail": "♪ AMBIENT OFF -> ♪ AMBIENT ON"
+    },
+    {
+      "name": "v2 Mute persists to localStorage",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

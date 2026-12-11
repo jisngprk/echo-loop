@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01-menu-1280.png",
+    "originalSha256": "b99d3ac6eb6f438de43442dab078a1604635c39cdf0b4ac6b208792ddc7ec564",
+    "currentSha256": "b72133a1c01ad7d7d166f8d1625a311cae06f3c9ca4f32c224fc2a281b429e76",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/01-menu-1280.png"
+  },
+  {
+    "file": "02-level1-start.png",
+    "originalSha256": "520db3d8bdc4651d4c29dd13606eb27e1e4e671dfe72318a4405f3bc73ab93b7",
+    "currentSha256": "4a35e2d8f848d5897a35f306ac90fd31551746690118d2f918a9eabab7c951a6",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/02-level1-start.png"
+  },
+  {
+    "file": "03-level1-clear.png",
+    "originalSha256": "49de395f1f3428e20d2fbe29508f20a5d3b7966a50cbb88dbc064c3996f934e1",
+    "currentSha256": "1a839fe6513c478f33b7253a25f836a6ccd874e7cc1e0fb35ead8dee9e90c122",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/03-level1-clear.png"
+  },
+  {
+    "file": "04-menu-after-l1.png",
+    "originalSha256": "823d34e89674088e4bc2cdc4fbf201f6f1b543eacbe944700aba0ec244e9262f",
+    "currentSha256": "6ebf215548ba27859f458dd288c30f4dd4dcc0ac9bf621db99d73809a0ce9ec5",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/04-menu-after-l1.png"
+  },
+  {
+    "file": "05-howto.png",
+    "originalSha256": "7f242910305da081ce05774fb2678e7fbf1a2a7ea5a75c1c716ea08d20a04e62",
+    "currentSha256": "c8a49ee6ab828720db86514688edb5cc7d9337ddfaf60a3720d43a46452b09ba",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; updated help includes warp/FREEZE and at-or-under-par wording",
+    "replacement": "tests/05-howto.png"
+  },
+  {
+    "file": "06-endless.png",
+    "originalSha256": "71103388d53c3d638613377916d4ad9c2e7ffecfb92c1be00493438ae798fb29",
+    "currentSha256": "bba60c2bd4a4a070af9b67beee286849d104606262dfd61acfff38142ecbf445",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current seeded warp layout and route result",
+    "replacement": "tests/06-endless.png"
+  },
+  {
+    "file": "07-endless-1280.png",
+    "originalSha256": "f38cd7ef4908e1b257265996bb35fb138cde56bf27afa8c470b8a8b66ee7dc2d",
+    "currentSha256": "85529f78f964911f1f24d3e0910af3e0cd68bd0450df79bfc76c60c73086eb79",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current seeded warp layout and route result",
+    "replacement": "tests/07-endless-1280.png"
+  },
+  {
+    "file": "08-v2-pathfind.png",
+    "originalSha256": "8058b531665e9c4341168b6bc27f04d2e13333c16c717695a39406eed83eee9c",
+    "currentSha256": "7774a6e4ce9f819e39d442808780ed5100173cbba007da63ad03ffe9cc255822",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/08-v2-pathfind.png"
+  },
+  {
+    "file": "09-v2-pause.png",
+    "originalSha256": "2dffb0ba98963d0b8b892d4c994aea840544b54877bd86438344f4c9dbfab4cb",
+    "currentSha256": "97a595d8f2147cf7a441203cea5ab71222f5461eadd66a5c35f7ef548fc6889f",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/09-v2-pause.png"
+  },
+  {
+    "file": "10-spike-death-echo.png",
+    "originalSha256": "21025bc5bd279109d3396969386dd9998d6bce6456b9efe78cb3f076912fb4fe",
+    "currentSha256": "6b2d73108847862f09f42afef81e232a34bd4197222ac9ed180e40e51c41e0a3",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/10-spike-death-echo.png"
+  },
+  {
+    "file": "11-all-clear.png",
+    "originalSha256": "1bce1fc11f0d4a452705697d0d170ab3e7b50248ce9a20c5a39dfc17b3121fcb",
+    "currentSha256": "fa5a6c3109eace2b4ba0a53e336945b6220295d9b43937dafe3cf3ab9427fe99",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; revised L12 par 26 and total score 23550",
+    "replacement": "tests/11-all-clear.png"
+  },
+  {
+    "file": "12-key-shield.png",
+    "originalSha256": "59d0987d252e7adf28595acf1e34c9b0e11c1c45d11845348473112551624c5f",
+    "currentSha256": "344b1dcc3c019f1ed580889ceed8fc3f8d247e83896405cc936fdf9cc161be69",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/12-key-shield.png"
+  },
+  {
+    "file": "13-endless-sector3.png",
+    "originalSha256": "dcecb5baf80a8c452520eed85daf47418a1e3d45dde45e0a117bdeb41dc9d8bb",
+    "currentSha256": "dc1f8dcbfdccef7718922fc75cb1cf833b190979eac59c74a813ed6b6a90124a",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current seeded warp layout and route result",
+    "replacement": "tests/13-endless-sector3.png"
+  },
+  {
+    "file": "14-freeze-frozen.png",
+    "originalSha256": "5ebd4f95fe920e4abe9a655dc89a05c1256e670c51de11d66f159a5b1dee94a0",
+    "currentSha256": "3531e268843dd101604c90a8e2da9f7fdca17865f2d4b793fd94e063172b7897",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/14-freeze-frozen.png"
+  },
+  {
+    "file": "15-endless-v22.png",
+    "originalSha256": "2ae148fa9861ef44492f8c2234adce03fe3554590c31e85a8a2ac254958883a8",
+    "currentSha256": "4038d3e1f6e4860d6e6e2751d455ad01ed68055258ce3ec235cd460e820aeac3",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current seeded warp layout and route result",
+    "replacement": "tests/15-endless-v22.png"
+  },
+  {
+    "file": "16-menu-v22.png",
+    "originalSha256": "b6e1c1f476bd7600f123f830cdb3cb513dd83179b419054ba8fa001eeb1703de",
+    "currentSha256": "7e0386196de298b91d0939f5aa4138d06af4bfbb47150c231fb52fc96d4e48cb",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/16-menu-v22.png"
+  },
+  {
+    "file": "17-warp-l9.png",
+    "originalSha256": "b7dd7afa564f50c003d08c9d7233a537b92d138b3f587ef3fe1c82dff747b534",
+    "currentSha256": "09cf38c6e6aad319765c17f52bc8d3bb5dd2cea31a46b4ce814e576a1538ee34",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/17-warp-l9.png"
+  },
+  {
+    "file": "18-endless-v23.png",
+    "originalSha256": "5c76adbe0611e0ba22ff85958b89382e9677e9aae98b6ca1b7f1413758c3b11e",
+    "currentSha256": "34f523825347b7152e52c72750cfdc5ac9a8aefcecb30f694f3bd05dada18bd5",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current seeded warp layout and route result",
+    "replacement": "tests/18-endless-v23.png"
+  },
+  {
+    "file": "19-menu-v23.png",
+    "originalSha256": "5fbeea1f83b37acda4a3dc3b77e80ea727b07bd8779148c31bb325dc21289df1",
+    "currentSha256": "705b475d873739db1502f5639eeaa922275bec230d23f82fd6052b61570f3107",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; current menu text, controls and canvas artwork",
+    "replacement": "tests/19-menu-v23.png"
+  },
+  {
+    "file": "20-all-clear.png",
+    "originalSha256": "b8582d1082d885d9f153976f2d3944ac79c1a945c62a8bf11e46d64316931d2c",
+    "currentSha256": "4818808ea5156a07c64e21becec8b86cacdf4b785f28e640965635e07d798b31",
+    "changed": true,
+    "reason": "Current KEYS HUD field in every capture; revised L12 par 26 and total score 23550",
+    "replacement": "tests/20-all-clear.png"
+  }
+]

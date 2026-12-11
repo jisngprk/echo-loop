@@ -1,0 +1,75 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "test": "Spike death L3 -> Echo spawned, respawn at start, cores reset",
+      "ok": true,
+      "detail": "{\"level\":\"3\",\"cores\":\"0/2\",\"moves\":\"4/16\",\"echoes\":\"1\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit \u2014 and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. Warp gates (\u2933) teleport you between paired gates \u2014 some cores and exits are only reachable through them. No account, no download, no server \u2014 it runs entirely in your browser.\u25b6 PLAY \u2014 LEVEL 12\u221e ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 \u00b7 Stars: 0/36 \u00b7 Levels unlocked: 12/12 \u00b7 Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "test": "Level 1 First Signal cleared in browser",
+      "ok": true,
+      "detail": "moves 8 par 12 | \u2713 LEVEL CLEARFirst Signal cleared.Moves 8 (par 12) \u00b7 Attempt 1 \u00b7 +1800 pts \u00b7 \u2605\u2605\u2605"
+    },
+    {
+      "test": "Level 2 Two Doors cleared in browser",
+      "ok": true,
+      "detail": "moves 15 par 19 | \u2713 LEVEL CLEARTwo Doors cleared.Moves 15 (par 19) \u00b7 Attempt 1 \u00b7 +1800 pts \u00b7 \u2605\u2605\u2605To"
+    },
+    {
+      "test": "Level 3 Spike Alley cleared in browser",
+      "ok": true,
+      "detail": "moves 11 par 16 | \u2713 LEVEL CLEARSpike Alley cleared.Moves 11 (par 16) \u00b7 Attempt 1 \u00b7 +1825 pts \u00b7 \u2605\u2605\u2605"
+    },
+    {
+      "test": "Level 4 The Key cleared in browser",
+      "ok": true,
+      "detail": "moves 19 par 24 | \u2713 LEVEL CLEARThe Key cleared.Moves 19 (par 24) \u00b7 Attempt 1 \u00b7 +1825 pts \u00b7 \u2605\u2605\u2605Tota"
+    },
+    {
+      "test": "Level 5 Crossroads cleared in browser",
+      "ok": true,
+      "detail": "moves 23 par 30 | \u2713 LEVEL CLEARCrossroads cleared.Moves 23 (par 30) \u00b7 Attempt 1 \u00b7 +2075 pts \u00b7 \u2605\u2605\u2605T"
+    },
+    {
+      "test": "Level 6 Locked Garden cleared in browser",
+      "ok": true,
+      "detail": "moves 17 par 22 | \u2713 LEVEL CLEARLocked Garden cleared.Moves 17 (par 22) \u00b7 Attempt 1 \u00b7 +1825 pts \u00b7 \u2605"
+    },
+    {
+      "test": "Level 7 Echo Chamber cleared in browser",
+      "ok": true,
+      "detail": "moves 17 par 22 | \u2713 LEVEL CLEAREcho Chamber cleared.Moves 17 (par 22) \u00b7 Attempt 1 \u00b7 +2025 pts \u00b7 \u2605\u2605"
+    },
+    {
+      "test": "Level 8 Spike Maze cleared in browser",
+      "ok": true,
+      "detail": "moves 18 par 23 | \u2713 LEVEL CLEARSpike Maze cleared.Moves 18 (par 23) \u00b7 Attempt 1 \u00b7 +2025 pts \u00b7 \u2605\u2605\u2605T"
+    },
+    {
+      "test": "Level 9 Two Keys cleared in browser",
+      "ok": true,
+      "detail": "moves 22 par 27 | \u2713 LEVEL CLEARTwo Keys cleared.Moves 22 (par 27) \u00b7 Attempt 1 \u00b7 +1825 pts \u00b7 \u2605\u2605\u2605Tot"
+    },
+    {
+      "test": "Level 10 The Gauntlet cleared in browser",
+      "ok": true,
+      "detail": "moves 31 par 36 | \u2713 LEVEL CLEARThe Gauntlet cleared.Moves 31 (par 36) \u00b7 Attempt 1 \u00b7 +2025 pts \u00b7 \u2605\u2605"
+    },
+    {
+      "test": "Level 11 Mirror City cleared in browser",
+      "ok": true,
+      "detail": "moves 17 par 22 | \u2713 LEVEL CLEARMirror City cleared.Moves 17 (par 22) \u00b7 Attempt 1 \u00b7 +2025 pts \u00b7 \u2605\u2605\u2605"
+    },
+    {
+      "test": "Level 12 Last Broadcast cleared in browser",
+      "ok": true,
+      "detail": "moves 21 par 27 | \u2605 ALL SIGNALS RESTOREDLast Broadcast cleared.Moves 21 (par 27) \u00b7 Attempt 1 \u00b7 +22"
+    },
+    {
+      "test": "All 12 levels cleared, total stars recorded",
+      "ok": true,
+      "detail": "stars 36/36"
+    }
+  ]
+}

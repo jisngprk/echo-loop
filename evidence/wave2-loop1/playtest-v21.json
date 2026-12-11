@@ -1,0 +1,60 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "test": "Key shield: BFS path to key exists",
+      "ok": true,
+      "detail": "keys=3"
+    },
+    {
+      "test": "Key shield: pickup gives +100 score",
+      "ok": true,
+      "detail": "score=100"
+    },
+    {
+      "test": "Key shield: reachable spike found for test",
+      "ok": true,
+      "detail": "[3,5]"
+    },
+    {
+      "test": "Key shield: stepping on spike with key survives (no death, no echo)",
+      "ok": true,
+      "detail": "before={\"level\":\"6\",\"cores\":\"0/2\",\"moves\":\"7/22\",\"echoes\":\"0\",\"score\":\"100\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. Warp gates (⤳) teleport you between paired gates — some cores and exits are only reachable through them. No account, no download, no server — it runs entirely in your browser.▶ PLAY — LEVEL 12∞ ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 · Stars: 0/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1\"} after={\"level\":\"6\",\"cores\":\"0/2\",\"moves\":\"8/22\",\"echoes\":\"0\",\"score\":\"100\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. Warp gates (⤳) teleport you between paired gates — some cores and exits are only reachable through them. No account, no download, no server — it runs entirely in your browser.▶ PLAY — LEVEL 12∞ ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 · Stars: 0/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "test": "Dying lock: input during death anim ignored (moves stay 4)",
+      "ok": true,
+      "detail": "{\"level\":\"3\",\"cores\":\"0/2\",\"moves\":\"4/16\",\"echoes\":\"1\",\"score\":\"0\",\"panel\":\"none\",\"card\":\"ECHOLOOPEvery death leaves a ghost. Each time you fail, your exact route becomes an Echo that replays it and hunts you. Collect every core, reach the exit — and outwit your own past self.A puzzle-strategy game about memory, prediction and second chances. 12 hand-built levels + endless procedural sectors. Warp gates (⤳) teleport you between paired gates — some cores and exits are only reachable through them. No account, no download, no server — it runs entirely in your browser.▶ PLAY — LEVEL 12∞ ENDLESS MODE? HOW TO PLAY123456789101112Best score: 0 · Stars: 0/36 · Levels unlocked: 12/12 · Built for OpenGame Game Jam #1\"}"
+    },
+    {
+      "test": "Endless sector 1 solvable (predicted map)",
+      "ok": true,
+      "detail": "solution=12 keys"
+    },
+    {
+      "test": "Endless sector 1 cleared in browser",
+      "ok": true,
+      "detail": "✓ LEVEL CLEARSector 1 cleared.Moves 12 (par 20) · Attempt 1 · +2100 pt"
+    },
+    {
+      "test": "Endless sector 2 solvable (predicted map)",
+      "ok": true,
+      "detail": "solution=18 keys"
+    },
+    {
+      "test": "Endless sector 2 cleared in browser",
+      "ok": true,
+      "detail": "✓ LEVEL CLEARSector 2 cleared.Moves 18 (par 20) · Attempt 1 · +1950 pt"
+    },
+    {
+      "test": "Endless sector 3 solvable (predicted map)",
+      "ok": true,
+      "detail": "solution=17 keys"
+    },
+    {
+      "test": "Endless sector 3 cleared in browser",
+      "ok": true,
+      "detail": "✓ LEVEL CLEARSector 3 cleared.Moves 17 (par 20) · Attempt 1 · +1975 pt"
+    }
+  ]
+}

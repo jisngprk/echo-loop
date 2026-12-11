@@ -1,0 +1,344 @@
+{
+  "tag": "before",
+  "levels": 24,
+  "errors": [],
+  "inputP95": 224,
+  "rows": [
+    {
+      "kind": "fixed",
+      "level": 1,
+      "dimensions": [
+        9,
+        7
+      ],
+      "walls": 0,
+      "spikes": 0,
+      "interior": 35,
+      "moves": 8,
+      "par": 12,
+      "score": 1800
+    },
+    {
+      "kind": "fixed",
+      "level": 2,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 4,
+      "spikes": 0,
+      "interior": 40,
+      "moves": 15,
+      "par": 19,
+      "score": 3600
+    },
+    {
+      "kind": "fixed",
+      "level": 3,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 8,
+      "spikes": 2,
+      "interior": 40,
+      "moves": 11,
+      "par": 16,
+      "score": 5425
+    },
+    {
+      "kind": "fixed",
+      "level": 4,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 8,
+      "spikes": 0,
+      "interior": 40,
+      "moves": 19,
+      "par": 24,
+      "score": 7350
+    },
+    {
+      "kind": "fixed",
+      "level": 5,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 11,
+      "spikes": 1,
+      "interior": 54,
+      "moves": 23,
+      "par": 30,
+      "score": 9425
+    },
+    {
+      "kind": "fixed",
+      "level": 6,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 13,
+      "spikes": 2,
+      "interior": 54,
+      "moves": 17,
+      "par": 22,
+      "score": 11350
+    },
+    {
+      "kind": "fixed",
+      "level": 7,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 12,
+      "spikes": 0,
+      "interior": 40,
+      "moves": 17,
+      "par": 22,
+      "score": 13375
+    },
+    {
+      "kind": "fixed",
+      "level": 8,
+      "dimensions": [
+        11,
+        9
+      ],
+      "walls": 14,
+      "spikes": 4,
+      "interior": 63,
+      "moves": 18,
+      "par": 23,
+      "score": 15400
+    },
+    {
+      "kind": "fixed",
+      "level": 9,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 18,
+      "spikes": 1,
+      "interior": 54,
+      "moves": 22,
+      "par": 27,
+      "score": 17325
+    },
+    {
+      "kind": "fixed",
+      "level": 10,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 20,
+      "spikes": 4,
+      "interior": 70,
+      "moves": 31,
+      "par": 36,
+      "score": 19350
+    },
+    {
+      "kind": "fixed",
+      "level": 11,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 18,
+      "spikes": 1,
+      "interior": 70,
+      "moves": 17,
+      "par": 22,
+      "score": 21375
+    },
+    {
+      "kind": "fixed",
+      "level": 12,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 18,
+      "spikes": 3,
+      "interior": 70,
+      "moves": 21,
+      "par": 27,
+      "score": 23625
+    },
+    {
+      "kind": "endless",
+      "level": 1,
+      "dimensions": [
+        9,
+        7
+      ],
+      "walls": 4,
+      "spikes": 6,
+      "interior": 35,
+      "moves": 12,
+      "par": 20,
+      "score": 25725
+    },
+    {
+      "kind": "endless",
+      "level": 2,
+      "dimensions": [
+        9,
+        7
+      ],
+      "walls": 5,
+      "spikes": 5,
+      "interior": 35,
+      "moves": 18,
+      "par": 20,
+      "score": 27675
+    },
+    {
+      "kind": "endless",
+      "level": 3,
+      "dimensions": [
+        9,
+        7
+      ],
+      "walls": 5,
+      "spikes": 6,
+      "interior": 35,
+      "moves": 17,
+      "par": 20,
+      "score": 29650
+    },
+    {
+      "kind": "endless",
+      "level": 4,
+      "dimensions": [
+        10,
+        7
+      ],
+      "walls": 6,
+      "spikes": 2,
+      "interior": 40,
+      "moves": 14,
+      "par": 20,
+      "score": 31700
+    },
+    {
+      "kind": "endless",
+      "level": 5,
+      "dimensions": [
+        10,
+        8
+      ],
+      "walls": 8,
+      "spikes": 5,
+      "interior": 48,
+      "moves": 19,
+      "par": 20,
+      "score": 33625
+    },
+    {
+      "kind": "endless",
+      "level": 6,
+      "dimensions": [
+        10,
+        8
+      ],
+      "walls": 5,
+      "spikes": 9,
+      "interior": 48,
+      "moves": 14,
+      "par": 20,
+      "score": 35675
+    },
+    {
+      "kind": "endless",
+      "level": 7,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 11,
+      "spikes": 5,
+      "interior": 54,
+      "moves": 13,
+      "par": 20,
+      "score": 37750
+    },
+    {
+      "kind": "endless",
+      "level": 8,
+      "dimensions": [
+        11,
+        8
+      ],
+      "walls": 7,
+      "spikes": 6,
+      "interior": 54,
+      "moves": 25,
+      "par": 20,
+      "score": 39650
+    },
+    {
+      "kind": "endless",
+      "level": 9,
+      "dimensions": [
+        11,
+        9
+      ],
+      "walls": 10,
+      "spikes": 9,
+      "interior": 63,
+      "moves": 21,
+      "par": 20,
+      "score": 41550
+    },
+    {
+      "kind": "endless",
+      "level": 10,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 11,
+      "spikes": 11,
+      "interior": 70,
+      "moves": 21,
+      "par": 20,
+      "score": 43450
+    },
+    {
+      "kind": "endless",
+      "level": 11,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 12,
+      "spikes": 9,
+      "interior": 70,
+      "moves": 21,
+      "par": 20,
+      "score": 45350
+    },
+    {
+      "kind": "endless",
+      "level": 12,
+      "dimensions": [
+        12,
+        9
+      ],
+      "walls": 14,
+      "spikes": 10,
+      "interior": 70,
+      "moves": 23,
+      "par": 20,
+      "score": 47250
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+PASS | Warp L9: stepping on gate A (6,3) teleports to B (8,1) in 7 moves | {"px":8,"py":1,"moves":7,"fc":2,"ft":0,"ne":0,"ei":-1,"ex":-1,"ey":-1,"attempt":1,"dying":false}
+PASS | Warp L9: stepping on gate B again returns to A (6,3), 9 moves | {"px":6,"py":3,"moves":9,"fc":2,"ft":0,"ne":0,"ei":-1,"ex":-1,"ey":-1,"attempt":1,"dying":false}
+PASS | Warp L9: click-to-move to sealed chamber routes through a gate (teleport observed) | end={"px":9,"py":6,"moves":13,"fc":2,"ft":0,"ne":0,"ei":-1,"ex":-1,"ey":-1,"attempt":1,"dying":false} samples=[[1,1],[1,1],[2,1],[3,1],[4,1],[5,1],[5,2],[5,3],[8,1],[8,1],[9,1],[9,2]]
+PASS | Warp Echo: death after warp trip spawns 1 Echo, attempt 2 | {"px":1,"py":1,"moves":30,"fc":2,"ft":0,"ne":1,"ei":0,"ex":1,"ey":1,"attempt":2,"dying":false}
+PASS | Warp Echo: echo teleports with the route (i=13 at (8,1) after 16 moves) | {"px":9,"py":3,"moves":46,"fc":2,"ft":0,"ne":1,"ei":13,"ex":8,"ey":1,"attempt":2,"dying":false}
+PASS | Warp Echo: player unharmed while echo replays (attempt still 2) | {"px":9,"py":3,"moves":46,"fc":2,"ft":0,"ne":1,"ei":13,"ex":8,"ey":1,"attempt":2,"dying":false}
+PASS | Warp L11: click-to-move to exit teleports through gate, ends at exit in 9 moves | {"px":10,"py":7,"moves":9,"fc":2,"ft":0,"ne":0,"ei":-1,"ex":-1,"ey":-1,"attempt":1,"dying":false} jumped=true
+PASS | Endless sector 1 generated with exactly one warp pair | ######### | #Po.#^.## | #1.^.o..# | #.....#^# | #^1.^o.^# | #...#..E# | #########
+PASS | Endless sector 1 solvable with warp-aware BFS | solution=12 keys, warpUsed=false
+PASS | Endless sector 1 cleared in browser | ✓ LEVEL CLEARSector 1 cleared.Moves 12 (par 20) · Attempt 1 · +2100 pt
+PASS | Endless: solution did not need the warp (clear still counts) | warpUsed=false
+PASS | Freeze regression: HUD shows 2 charges on fresh level | {"px":1,"py":1,"moves":0,"fc":2,"ft":0,"ne":0,"ei":-1,"ex":-1,"ey":-1,"attempt":1,"dying":false}
+PASS | Freeze regression: F with no echoes consumes nothing | {"px":1,"py":1,"moves":0,"fc":2,"ft":0,"ne":0,"ei":-1,"ex":-1,"ey":-1,"attempt":1,"dying":false}
+PASS | Freeze regression: L3 spike death spawns Echo, charges refilled | {"px":1,"py":1,"moves":4,"fc":2,"ft":0,"ne":1,"ei":0,"ex":1,"ey":1,"attempt":2,"dying":false}
+PASS | Freeze regression: F freezes (charges 2->1, timer 2, costs 1 move) | {"px":1,"py":1,"moves":5,"fc":1,"ft":2,"ne":1,"ei":0,"ex":1,"ey":1,"attempt":2,"dying":false}
+PASS | No JS/page errors during v2.3 tests | none
+=== V2.3 WARP: 16/16 passed ===

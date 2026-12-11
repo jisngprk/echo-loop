@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "file": "README.md",
+      "matches": []
+    },
+    {
+      "file": "SUBMIT.md",
+      "matches": []
+    },
+    {
+      "file": "DEMO-SCRIPT.md",
+      "matches": []
+    },
+    {
+      "file": "RESEARCH.md",
+      "matches": []
+    },
+    {
+      "file": "game/index.html",
+      "matches": []
+    },
+    {
+      "file": "evidence/wave2-loop2/README.md",
+      "matches": []
+    },
+    {
+      "file": "PHASE2.md (Loop 2 append only)",
+      "matches": []
+    }
+  ],
+  "phase2PriorBytesPreserved": true,
+  "stagedFileCount": 226,
+  "stagedSensitivePaths": [],
+  "diffCheck": "Source/docs pass; raw browser stdout has trailing spaces after empty detail fields, preserved verbatim."
+}
