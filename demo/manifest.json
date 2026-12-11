@@ -1,0 +1,158 @@
+[
+  {
+    "shot": 1,
+    "start": 0,
+    "end": 15,
+    "narration": "ECHO LOOP. Every death turns your route into an Echo that replays it and hunts you. Collect the cores, then reach the exit.",
+    "frames": [
+      {
+        "source": "tests/01-menu-1280.png",
+        "sha256": "453df0a6991345bba4f3f2cfc4eb9f81a1425395ac55e4db7dcdab8d0f61a20d",
+        "caption": "ECHO LOOP.",
+        "duration": 1.5
+      },
+      {
+        "source": "tests/01-menu-1280.png",
+        "sha256": "453df0a6991345bba4f3f2cfc4eb9f81a1425395ac55e4db7dcdab8d0f61a20d",
+        "caption": "Every death turns your route into an Echo that replays it and hunts you.",
+        "duration": 9.0
+      },
+      {
+        "source": "tests/01-menu-1280.png",
+        "sha256": "453df0a6991345bba4f3f2cfc4eb9f81a1425395ac55e4db7dcdab8d0f61a20d",
+        "caption": "Collect the cores, then reach the exit.",
+        "duration": 4.5
+      }
+    ]
+  },
+  {
+    "shot": 2,
+    "start": 15,
+    "end": 45,
+    "narration": "Level one takes eight moves. The exit only opens when every core is collected. Clean runs pay a first-try bonus — and par is the difference between two stars and three.",
+    "frames": [
+      {
+        "source": "tests/02-level1-start.png",
+        "sha256": "fadf23d73dd442d10986784b2ac84e87d98e61fa46d4364a0684bebb329dc34b",
+        "caption": "Level one takes eight moves.",
+        "duration": 5.0
+      },
+      {
+        "source": "tests/02-level1-start.png",
+        "sha256": "fadf23d73dd442d10986784b2ac84e87d98e61fa46d4364a0684bebb329dc34b",
+        "caption": "The exit only opens when every core is collected.",
+        "duration": 8.5
+      },
+      {
+        "source": "tests/03-level1-clear.png",
+        "sha256": "fbcebd371a7d19fb819778381e01cb6b341d459406ec9d08f9f6fe70834dc67a",
+        "caption": "Clean runs pay a first-try bonus — and par is the difference between two stars and three.",
+        "duration": 16.5
+      }
+    ]
+  },
+  {
+    "shot": 3,
+    "start": 45,
+    "end": 80,
+    "narration": "Die, and your route becomes an Echo. After three grace moves, it replays your recorded steps. A collision sends you back to the start. Wait with Space or take a detour to avoid it.",
+    "frames": [
+      {
+        "source": "tests/10-spike-death-echo.png",
+        "sha256": "d2aa1a772593653da11c63eda1a942087e34ee5eb7ecb1711fb7baa80ae07f22",
+        "caption": "Die, and your route becomes an Echo.",
+        "duration": 7.0
+      },
+      {
+        "source": "tests/10-spike-death-echo.png",
+        "sha256": "d2aa1a772593653da11c63eda1a942087e34ee5eb7ecb1711fb7baa80ae07f22",
+        "caption": "After three grace moves, it replays your recorded steps.",
+        "duration": 9.5
+      },
+      {
+        "source": "tests/10-spike-death-echo.png",
+        "sha256": "d2aa1a772593653da11c63eda1a942087e34ee5eb7ecb1711fb7baa80ae07f22",
+        "caption": "A collision sends you back to the start.",
+        "duration": 8.0
+      },
+      {
+        "source": "tests/10-spike-death-echo.png",
+        "sha256": "d2aa1a772593653da11c63eda1a942087e34ee5eb7ecb1711fb7baa80ae07f22",
+        "caption": "Wait with Space or take a detour to avoid it.",
+        "duration": 10.5
+      }
+    ]
+  },
+  {
+    "shot": 4,
+    "start": 80,
+    "end": 105,
+    "narration": "Keys are shields — one spike hit each. Undo rewinds your ghosts too. Click anywhere and the game walks there for you.",
+    "frames": [
+      {
+        "source": "tests/12-key-shield.png",
+        "sha256": "17da602f2d1ca1cd5197dbc2b155a717fdbd5e99444f9819fe0993957574c572",
+        "caption": "Keys are shields — one spike hit each.",
+        "duration": 9.0
+      },
+      {
+        "source": "tests/09-v2-pause.png",
+        "sha256": "46ab4cdb6b1e5427d76280a65b120b3ef383911ca5051391601a2e3ed80d415f",
+        "caption": "Undo rewinds your ghosts too.",
+        "duration": 5.5
+      },
+      {
+        "source": "tests/08-v2-pathfind.png",
+        "sha256": "768233e75e32bf6f3afd4bd54b431fd5af8b5919d44f159fba55e9be4a4be707",
+        "caption": "Click anywhere and the game walks there for you.",
+        "duration": 10.5
+      }
+    ]
+  },
+  {
+    "shot": 5,
+    "start": 105,
+    "end": 130,
+    "narration": "Twelve levels, 36 stars, then seeded sectors. They are BFS-verified: regenerate up to 40 times, then use an open-room fallback.",
+    "frames": [
+      {
+        "source": "tests/18-endless-v23.png",
+        "sha256": "ff3341b9ee7d3443458ed7c2cd43f6f7131950c189ec8ccab49e02ca218718b5",
+        "caption": "Twelve levels, 36 stars, then seeded sectors.",
+        "duration": 9.0
+      },
+      {
+        "source": "tests/20-all-clear.png",
+        "sha256": "7360096a649ada2229be9e4aa56539a328833e99fddb5d160a33ad16bc23ae78",
+        "caption": "They are BFS-verified: regenerate up to 40 times, then use an open-room fallback.",
+        "duration": 16.0
+      }
+    ]
+  },
+  {
+    "shot": 6,
+    "start": 130,
+    "end": 150,
+    "narration": "ECHO LOOP. Outwit your own past. Play it in your browser — no login, no download.",
+    "frames": [
+      {
+        "source": "tests/19-menu-v23.png",
+        "sha256": "308f52a1c41b828e11b19084c89d5c3a4809b1d0d7832f36438a362672926bce",
+        "caption": "ECHO LOOP.",
+        "duration": 2.5
+      },
+      {
+        "source": "tests/19-menu-v23.png",
+        "sha256": "308f52a1c41b828e11b19084c89d5c3a4809b1d0d7832f36438a362672926bce",
+        "caption": "Outwit your own past.",
+        "duration": 5.0
+      },
+      {
+        "source": "tests/19-menu-v23.png",
+        "sha256": "308f52a1c41b828e11b19084c89d5c3a4809b1d0d7832f36438a362672926bce",
+        "caption": "Play it in your browser — no login, no download.",
+        "duration": 12.5
+      }
+    ]
+  }
+]

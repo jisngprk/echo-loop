@@ -1,0 +1,36 @@
+{
+  "pass": 3,
+  "exact_vo_passages": 6,
+  "source_hashes_match": true,
+  "timeline_seconds": 150,
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "2/1",
+        "nb_frames": "300"
+      }
+    ],
+    "format": {
+      "duration": "150.000000",
+      "size": "2708011"
+    }
+  },
+  "full_decode_exit": 0,
+  "description_matches_SUBMIT": true,
+  "game_unchanged": true,
+  "visual_review_seconds": [
+    5,
+    35,
+    60,
+    85,
+    115,
+    140
+  ],
+  "visual_review": "Captions and persistent slideshow label readable; HUD and source frames preserved; outro tagline visible.",
+  "video_secret_value_pattern_matches": 0
+}

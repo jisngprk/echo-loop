@@ -139,6 +139,8 @@ The following records describe the earlier versioned runs:
   development; the dependency-free Node verifiers are copied into `tests/`; results are
   recorded in `PHASE2.md`).
 
+Current submission preparation: [status](SUBMIT-STATUS.md), [Park browser handoff](BROWSER-HANDOFF.md), and [150-second screenshot slideshow](demo/echo-loop-demo.mp4) ([narration and limitations](demo/NARRATION.md)).
+
 ## Project structure
 
 ```

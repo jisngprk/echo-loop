@@ -28,7 +28,7 @@ No continuous recording was feasible in this run. Prior evidence only:
 
 No game defects found by the completed checks; game code unchanged. Pattern scan
 found only four historical documentation lines quoting search patterns, no secret
-values; game network indicators: zero (secret-scan.json). This is a pattern-based
-working-tree text scan, not proof against every possible secret format.
+values; game network indicators: zero (scan-report.json). This is a pattern-based
+working-tree file scan (including binary assets), not proof against every possible secret format.
 Git starting state and solution comparison: git-review.json. Current solution data
 differs from historical Loop 1 only in L5 par 30→28 and L12 par 27→26.

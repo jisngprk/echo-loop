@@ -1,0 +1,10 @@
+{
+  "scanned_files": 318,
+  "scope": "all working-tree files including binary assets; excludes .git; final MP4 checked separately when complete",
+  "literal_pattern_files": [
+    "PHASE2.md",
+    "evidence/wave2-loop1/phase2-before.md"
+  ],
+  "suspected_secret_value_files": 0,
+  "game_network_indicators": 0
+}
