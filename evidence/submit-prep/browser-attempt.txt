@@ -1,0 +1,10 @@
+TEST CRASH Error: Failed to launch the browser process:  Code: null
+
+stderr:
+[13:13:1211/033312.240984:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)
+
+TROUBLESHOOTING: https://pptr.dev/troubleshooting
+
+    at ChildProcess.onClose (file:///tmp/og-verify-nm/node_modules/@puppeteer/browsers/lib/launch.js:348:24)
+    at ChildProcess.emit (node:events:526:24)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)

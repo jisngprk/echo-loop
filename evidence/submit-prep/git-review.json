@@ -1,0 +1,21 @@
+{
+  "initial_head": "499a29a41b5882554027b5762927e3a8317b22b3",
+  "initial_status": "?? VERIFY-RERUN.md",
+  "remote": "https://github.com/jisngprk/echo-loop",
+  "historical_solution_diff": [
+    {
+      "level": 5,
+      "field": "par",
+      "historical": 30,
+      "current": 28
+    },
+    {
+      "level": 12,
+      "field": "par",
+      "historical": 27,
+      "current": 26
+    }
+  ],
+  "tests_solution_existed_at_start": false,
+  "decision": "Preserve historical Loop 1 pars. Keep fresh solver output only in evidence/submit-prep; do not add duplicate tests/solutions-v23.json. Leave pre-existing independent VERIFY-RERUN.md untouched."
+}

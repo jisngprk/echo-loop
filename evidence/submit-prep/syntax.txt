@@ -1,0 +1,2 @@
+node --check game/index.html: exit 1, ERR_UNKNOWN_FILE_EXTENSION (.html), Node v24.22.1
+Inline script via node --check stdin: exit 0

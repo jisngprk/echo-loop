@@ -1,0 +1,5 @@
+BASELINE raw genLevel (old code), 30 independent seeds: 15/30 solvable | FAIL idx: 1,2,4,5,8,12,13,14,16,17,18,21,22,25,27
+SAFE genLevelSafe, 100 SEQUENTIAL sectors (seed=1 session): 100/100 solvable
+SAFE genLevelSafe, 100 INDEPENDENT seeds (9-12 x 7-9): 100/100 solvable
+Fallback open-room shape solvable: true
+Fixed 12 levels solvable: 12/12
